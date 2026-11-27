@@ -2,95 +2,155 @@
 title: "Resultados Econométricos"
 author: "Andy Lima, Isaac Guevara"
 ---
-library(dplyr)
-library(ggplot2)
 library(readxl)
-
-datos <- read_excel("C:/Users/PERSONAL/Documents/GitHub/Turismo/datos/base_final_turismo_empleo.xlsx")
-# Resultados Econométricos
-
-
-# Promedio nacional ponderado
-
 library(dplyr)
 library(ggplot2)
-library(forcats)
 library(scales)
+library(forcats)
 library(ggrepel)
-library(ggridges)
-library(sandwich)
-library(lmtest)
-library(readxl)
 
-datos <- read_excel("C:/Users/PERSONAL/Documents/GitHub/Turismo/datos/base_final_turismo_empleo.xlsx")
+# 1. Cargar la base actualizada
+datos <- read_excel("C:/Users/PERSONAL/Documents/GitHub/Turismo/datos/BASE DE DATOS.xlsx")
 
-pal_nivel <- c("Dinamismo bajo" = "#E76F51", "Dinamismo medio" = "#F4A261", "Dinamismo alto" = "#2A9D8F")
+# 2. Promedio nacional ponderado de empleo de calidad
+nac <- weighted.mean(datos$calidad_empleo, datos$fexp, na.rm = TRUE)
 
-# Tabla por provincia + índice de dinamismo turístico
-
-prov <- datos |> 
-  group_by(provincia) |> 
-  summarise( 
-    calidad = weighted.mean(calidad_empleo, fexp), 
-    n = n(), 
-    pob = sum(fexp), 
-    establecimientos = first(establecimientos), 
-    alojamiento = first(alojamiento), 
-    .groups = "drop" 
-  ) |> 
-  mutate( 
-    idx_turismo = as.numeric(scale(scale(log(establecimientos))[, 1] + scale(log(alojamiento))[, 1])), 
-    nivel_turismo = factor(ntile(idx_turismo, 3), labels = c("Dinamismo bajo", "Dinamismo medio", "Dinamismo alto")) 
+# 3.Resumen provincial e índice de dinamismo turístico
+prov <- datos |>
+  group_by(provincia) |>
+  summarise(
+    calidad = weighted.mean(calidad_empleo, fexp, na.rm = TRUE),
+    pob = sum(fexp, na.rm = TRUE),
+    establecimientos = first(establecimientos),
+    alojamiento = first(alojamiento),
+    entradas_turismo = first(entradas_turismo),
+    pct_mujer = weighted.mean(mujer, fexp, na.rm = TRUE),
+    pct_urbano = weighted.mean(urbano, fexp, na.rm = TRUE),
+    edad_prom = weighted.mean(edad, fexp, na.rm = TRUE),
+    educ_prom = weighted.mean(educacion, fexp, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  mutate(
+    idx_turismo = as.numeric(
+      scale(scale(log(establecimientos))[, 1] + scale(log(alojamiento))[, 1])
+    ),
+    nivel_turismo = factor(
+      ntile(idx_turismo, 3),
+      labels = c("Dinamismo bajo", "Dinamismo medio", "Dinamismo alto")
+    )
   )
 
-# Pegar el índice a la base individual
+pal_nivel <- c(
+  "Dinamismo bajo" = "#E76F51",
+  "Dinamismo medio" = "#F4A261",
+  "Dinamismo alto" = "#2A9D8F"
+)
 
-datos <- left_join(datos, select(prov, provincia, idx_turismo, nivel_turismo), by = "provincia")
+#Figura 1: Calidad del empleo por provincia y dinamismo turístico
 
-nac <- weighted.mean(datos$calidad_empleo, datos$fexp)
-
-print(prov |> arrange(desc(calidad)), n = 24)
-
-#| fig-width: 9
-#| fig-height: 8
-#| warning: false
-nac <- weighted.mean(datos$calidad_empleo, datos$fexp)
-
-prov <- datos |> 
-  group_by(provincia) |> 
-  summarise( 
-    calidad = weighted.mean(calidad_empleo, fexp), 
-    n = n(), 
-    pob = sum(fexp), 
-    establecimientos = first(establecimientos), 
-    alojamiento = first(alojamiento), 
-    .groups = "drop" 
-  ) |> 
-  mutate( 
-    idx_turismo = as.numeric(scale(scale(log(establecimientos))[, 1] + scale(log(alojamiento))[, 1])), 
-    nivel_turismo = factor(ntile(idx_turismo, 3), labels = c("Dinamismo bajo", "Dinamismo medio", "Dinamismo alto")) 
-  )
-
-datos <- left_join(datos, select(prov, provincia, idx_turismo, nivel_turismo), 
-    by = "provincia")
-}
-```{r}
-#| echo: true
-#| warning: false
-# Gráfico 1: Barras por provincia
-...
-g1 <- prov |> 
-  mutate(provincia = fct_reorder(provincia, calidad)) |> 
-  ggplot(aes(x = calidad, y = provincia, fill = nivel_turismo)) + 
-  geom_col(width = 0.7) + 
-  geom_vline(xintercept = nac, linetype = "dashed", colour = "grey30") + 
-  geom_text(aes(label = percent(calidad, accuracy = 0.1)), hjust = -0.15, size = 3) + 
-  scale_x_continuous(labels = percent, expand = expansion(mult = c(0, 0.12))) + 
-  scale_fill_manual(values = pal_nivel, name = NULL) + 
-  labs(title = "Calidad del empleo por provincia", 
-       subtitle = sprintf("Línea punteada: promedio nacional ponderado (%s)", percent(nac, accuracy = 0.1)), 
-       x = "% de ocupados con empleo de calidad", y = NULL) + 
+g1 <- prov |>
+  mutate(provincia = fct_reorder(provincia, calidad)) |>
+  ggplot(aes(x = calidad, y = provincia, fill = nivel_turismo)) +
+  geom_col(width = 0.7) +
+  geom_vline(xintercept = nac, linetype = "dashed", colour = "grey30") +
+  geom_text(
+    aes(label = percent(calidad, accuracy = 0.1)),
+    hjust = -0.15,
+    size = 3
+  ) +
+  scale_x_continuous(labels = percent, expand = expansion(mult = c(0, 0.12))) +
+  scale_fill_manual(values = pal_nivel, name = NULL) +
+  labs(
+    title = "Calidad del empleo por provincia según dinamismo turístico",
+    subtitle = sprintf("Línea punteada: promedio nacional ponderado (%s)", percent(nac, accuracy = 0.1)),
+    x = "% de ocupados con empleo de calidad",
+    y = NULL
+  ) +
   theme_minimal() +
-  theme(axis.text.y = element_text(size = 9), panel.grid.major.y = element_blank())
+  theme(
+    axis.text.y = element_text(size = 9),
+    panel.grid.major.y = element_blank()
+  )
 
 g1
+
+#Figura 2: Entradas de turismo vs. calidad del empleo
+
+library(ggrepel)
+
+g2 <- prov |>
+  filter(!is.na(entradas_turismo), entradas_turismo > 0) |>
+  ggplot(aes(x = entradas_turismo, y = calidad, colour = nivel_turismo)) +
+  geom_point(size = 3.5, alpha = 0.9) +
+  geom_hline(yintercept = nac, linetype = "dashed", colour = "grey50") +
+  geom_text_repel(aes(label = provincia), size = 3, show.legend = FALSE) +
+  scale_x_log10(labels = comma) +
+  scale_y_continuous(labels = percent) +
+  scale_colour_manual(values = pal_nivel, name = "Dinamismo turístico") +
+  labs(
+    title = "Entradas de turismo y calidad del empleo provincial",
+    subtitle = sprintf("Escala logarítmica; línea punteada = promedio nacional (%s)", percent(nac, accuracy = 0.1)),
+    x = "Entradas de turismo (escala log)",
+    y = "% de ocupados con empleo de calidad"
+  ) +
+  theme_minimal()
+
+g2
+
+
+#Figura 3:Calidad del empleo por área (urbano/rural) y sexo
+g3 <- datos |>
+  mutate(
+    sexo_lbl = factor(mujer, levels = c(0, 1), labels = c("Hombre", "Mujer")),
+    area_lbl = factor(urbano, levels = c(0, 1), labels = c("Rural", "Urbano"))
+  ) |>
+  group_by(area_lbl, sexo_lbl) |>
+  summarise(
+    calidad = weighted.mean(calidad_empleo, fexp, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  ggplot(aes(x = area_lbl, y = calidad, fill = sexo_lbl)) +
+  geom_col(position = position_dodge(width = 0.7), width = 0.6) +
+  geom_text(
+    aes(label = percent(calidad, accuracy = 0.1)),
+    position = position_dodge(width = 0.7),
+    vjust = -0.4,
+    size = 3.2
+  ) +
+  scale_y_continuous(labels = percent, expand = expansion(mult = c(0, 0.12))) +
+  scale_fill_manual(values = c("Hombre" = "#264653", "Mujer" = "#E9C46A"), name = NULL) +
+  labs(
+    title = "Calidad del empleo por área y sexo",
+    subtitle = "Promedios ponderados por factor de expansión (fexp)",
+    x = NULL,
+    y = "% de ocupados con empleo de calidad"
+  ) +
+  theme_minimal()
+
+g3
+
+#Figura 4: Calidad del empleo según nivel educativo
+
+g4 <- datos |>
+  group_by(educacion) |>
+  summarise(
+    calidad = weighted.mean(calidad_empleo, fexp, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  ggplot(aes(x = factor(educacion), y = calidad)) +
+  geom_col(width = 0.55, fill = "#2A9D8F") +
+  geom_text(
+    aes(label = percent(calidad, accuracy = 0.1)),
+    vjust = -0.4,
+    size = 3.2
+  ) +
+  scale_y_continuous(labels = percent, expand = expansion(mult = c(0, 0.12))) +
+  labs(
+    title = "Calidad del empleo según nivel educativo",
+    subtitle = "Ponderado por factor de expansión (fexp)",
+    x = "Nivel educativo",
+    y = "% de ocupados con empleo de calidad"
+  ) +
+  theme_minimal()
+
+g4

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -119,9 +119,9 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#promedio-nacional-ponderado" id="toc-promedio-nacional-ponderado" class="nav-link active" data-scroll-target="#promedio-nacional-ponderado"><span class="header-section-number">1</span> Promedio nacional ponderado</a></li>
-  <li><a href="#tabla-por-provincia-índice-de-dinamismo-turístico" id="toc-tabla-por-provincia-índice-de-dinamismo-turístico" class="nav-link" data-scroll-target="#tabla-por-provincia-índice-de-dinamismo-turístico"><span class="header-section-number">2</span> Tabla por provincia + índice de dinamismo turístico</a></li>
-  <li><a href="#pegar-el-índice-a-la-base-individual" id="toc-pegar-el-índice-a-la-base-individual" class="nav-link" data-scroll-target="#pegar-el-índice-a-la-base-individual"><span class="header-section-number">3</span> Pegar el índice a la base individual</a></li>
+  <li><a href="#cargar-la-base-actualizada" id="toc-cargar-la-base-actualizada" class="nav-link active" data-scroll-target="#cargar-la-base-actualizada"><span class="header-section-number">1</span> 1. Cargar la base actualizada</a></li>
+  <li><a href="#promedio-nacional-ponderado-de-empleo-de-calidad" id="toc-promedio-nacional-ponderado-de-empleo-de-calidad" class="nav-link" data-scroll-target="#promedio-nacional-ponderado-de-empleo-de-calidad"><span class="header-section-number">2</span> 2. Promedio nacional ponderado de empleo de calidad</a></li>
+  <li><a href="#resumen-provincial-e-índice-de-dinamismo-turístico" id="toc-resumen-provincial-e-índice-de-dinamismo-turístico" class="nav-link" data-scroll-target="#resumen-provincial-e-índice-de-dinamismo-turístico"><span class="header-section-number">3</span> 3.Resumen provincial e índice de dinamismo turístico</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="resultados.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
@@ -153,27 +153,31 @@ window.Quarto = {
 </header>
 
 
-<p>library(dplyr) library(ggplot2) library(readxl)</p>
-<p>datos &lt;- read_excel(“C:/Users/PERSONAL/Documents/GitHub/Turismo/datos/base_final_turismo_empleo.xlsx”) # Resultados Econométricos</p>
-<section id="promedio-nacional-ponderado" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Promedio nacional ponderado</h1>
-<p>library(dplyr) library(ggplot2) library(forcats) library(scales) library(ggrepel) library(ggridges) library(sandwich) library(lmtest) library(readxl)</p>
-<p>datos &lt;- read_excel(“C:/Users/PERSONAL/Documents/GitHub/Turismo/datos/base_final_turismo_empleo.xlsx”)</p>
-<p>pal_nivel &lt;- c(“Dinamismo bajo” = “#E76F51”, “Dinamismo medio” = “#F4A261”, “Dinamismo alto” = “#2A9D8F”)</p>
+<p>library(readxl) library(dplyr) library(ggplot2) library(scales) library(forcats) library(ggrepel)</p>
+<section id="cargar-la-base-actualizada" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> 1. Cargar la base actualizada</h1>
+<p>datos &lt;- read_excel(“C:/Users/PERSONAL/Documents/GitHub/Turismo/datos/BASE DE DATOS.xlsx”)</p>
 </section>
-<section id="tabla-por-provincia-índice-de-dinamismo-turístico" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Tabla por provincia + índice de dinamismo turístico</h1>
-<p>prov &lt;- datos |&gt; group_by(provincia) |&gt; summarise( calidad = weighted.mean(calidad_empleo, fexp), n = n(), pob = sum(fexp), establecimientos = first(establecimientos), alojamiento = first(alojamiento), .groups = “drop” ) |&gt; mutate( idx_turismo = as.numeric(scale(scale(log(establecimientos))[, 1] + scale(log(alojamiento))[, 1])), nivel_turismo = factor(ntile(idx_turismo, 3), labels = c(“Dinamismo bajo”, “Dinamismo medio”, “Dinamismo alto”)) )</p>
+<section id="promedio-nacional-ponderado-de-empleo-de-calidad" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> 2. Promedio nacional ponderado de empleo de calidad</h1>
+<p>nac &lt;- weighted.mean(datos<span class="math inline">\(calidad_empleo, datos\)</span>fexp, na.rm = TRUE)</p>
 </section>
-<section id="pegar-el-índice-a-la-base-individual" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Pegar el índice a la base individual</h1>
-<p>datos &lt;- left_join(datos, select(prov, provincia, idx_turismo, nivel_turismo), by = “provincia”)</p>
-<p>nac &lt;- weighted.mean(datos<span class="math inline">\(calidad_empleo, datos\)</span>fexp)</p>
-<p>print(prov |&gt; arrange(desc(calidad)), n = 24)</p>
-<p>#| fig-width: 9 #| fig-height: 8 #| warning: false nac &lt;- weighted.mean(datos<span class="math inline">\(calidad_empleo, datos\)</span>fexp)</p>
-<p>prov &lt;- datos |&gt; group_by(provincia) |&gt; summarise( calidad = weighted.mean(calidad_empleo, fexp), n = n(), pob = sum(fexp), establecimientos = first(establecimientos), alojamiento = first(alojamiento), .groups = “drop” ) |&gt; mutate( idx_turismo = as.numeric(scale(scale(log(establecimientos))[, 1] + scale(log(alojamiento))[, 1])), nivel_turismo = factor(ntile(idx_turismo, 3), labels = c(“Dinamismo bajo”, “Dinamismo medio”, “Dinamismo alto”)) )</p>
-<p>datos &lt;- left_join(datos, select(prov, provincia, idx_turismo, nivel_turismo), by = “provincia”) } #| echo: true #| warning: false # Gráfico 1: Barras por provincia … g1 &lt;- prov |&gt; mutate(provincia = fct_reorder(provincia, calidad)) |&gt; ggplot(aes(x = calidad, y = provincia, fill = nivel_turismo)) + geom_col(width = 0.7) + geom_vline(xintercept = nac, linetype = “dashed”, colour = “grey30”) + geom_text(aes(label = percent(calidad, accuracy = 0.1)), hjust = -0.15, size = 3) + scale_x_continuous(labels = percent, expand = expansion(mult = c(0, 0.12))) + scale_fill_manual(values = pal_nivel, name = NULL) + labs(title = “Calidad del empleo por provincia”, subtitle = sprintf(“Línea punteada: promedio nacional ponderado (%s)”, percent(nac, accuracy = 0.1)), x = “% de ocupados con empleo de calidad”, y = NULL) + theme_minimal() + theme(axis.text.y = element_text(size = 9), panel.grid.major.y = element_blank())</p>
+<section id="resumen-provincial-e-índice-de-dinamismo-turístico" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> 3.Resumen provincial e índice de dinamismo turístico</h1>
+<p>prov &lt;- datos |&gt; group_by(provincia) |&gt; summarise( calidad = weighted.mean(calidad_empleo, fexp, na.rm = TRUE), pob = sum(fexp, na.rm = TRUE), establecimientos = first(establecimientos), alojamiento = first(alojamiento), entradas_turismo = first(entradas_turismo), pct_mujer = weighted.mean(mujer, fexp, na.rm = TRUE), pct_urbano = weighted.mean(urbano, fexp, na.rm = TRUE), edad_prom = weighted.mean(edad, fexp, na.rm = TRUE), educ_prom = weighted.mean(educacion, fexp, na.rm = TRUE), .groups = “drop” ) |&gt; mutate( idx_turismo = as.numeric( scale(scale(log(establecimientos))[, 1] + scale(log(alojamiento))[, 1]) ), nivel_turismo = factor( ntile(idx_turismo, 3), labels = c(“Dinamismo bajo”, “Dinamismo medio”, “Dinamismo alto”) ) )</p>
+<p>pal_nivel &lt;- c( “Dinamismo bajo” = “#E76F51”, “Dinamismo medio” = “#F4A261”, “Dinamismo alto” = “#2A9D8F” )</p>
+<p>#Figura 1: Calidad del empleo por provincia y dinamismo turístico</p>
+<p>g1 &lt;- prov |&gt; mutate(provincia = fct_reorder(provincia, calidad)) |&gt; ggplot(aes(x = calidad, y = provincia, fill = nivel_turismo)) + geom_col(width = 0.7) + geom_vline(xintercept = nac, linetype = “dashed”, colour = “grey30”) + geom_text( aes(label = percent(calidad, accuracy = 0.1)), hjust = -0.15, size = 3 ) + scale_x_continuous(labels = percent, expand = expansion(mult = c(0, 0.12))) + scale_fill_manual(values = pal_nivel, name = NULL) + labs( title = “Calidad del empleo por provincia según dinamismo turístico”, subtitle = sprintf(“Línea punteada: promedio nacional ponderado (%s)”, percent(nac, accuracy = 0.1)), x = “% de ocupados con empleo de calidad”, y = NULL ) + theme_minimal() + theme( axis.text.y = element_text(size = 9), panel.grid.major.y = element_blank() )</p>
 <p>g1</p>
+<p>#Figura 2: Entradas de turismo vs.&nbsp;calidad del empleo</p>
+<p>library(ggrepel)</p>
+<p>g2 &lt;- prov |&gt; filter(!is.na(entradas_turismo), entradas_turismo &gt; 0) |&gt; ggplot(aes(x = entradas_turismo, y = calidad, colour = nivel_turismo)) + geom_point(size = 3.5, alpha = 0.9) + geom_hline(yintercept = nac, linetype = “dashed”, colour = “grey50”) + geom_text_repel(aes(label = provincia), size = 3, show.legend = FALSE) + scale_x_log10(labels = comma) + scale_y_continuous(labels = percent) + scale_colour_manual(values = pal_nivel, name = “Dinamismo turístico”) + labs( title = “Entradas de turismo y calidad del empleo provincial”, subtitle = sprintf(“Escala logarítmica; línea punteada = promedio nacional (%s)”, percent(nac, accuracy = 0.1)), x = “Entradas de turismo (escala log)”, y = “% de ocupados con empleo de calidad” ) + theme_minimal()</p>
+<p>g2</p>
+<p>#Figura 3:Calidad del empleo por área (urbano/rural) y sexo g3 &lt;- datos |&gt; mutate( sexo_lbl = factor(mujer, levels = c(0, 1), labels = c(“Hombre”, “Mujer”)), area_lbl = factor(urbano, levels = c(0, 1), labels = c(“Rural”, “Urbano”)) ) |&gt; group_by(area_lbl, sexo_lbl) |&gt; summarise( calidad = weighted.mean(calidad_empleo, fexp, na.rm = TRUE), .groups = “drop” ) |&gt; ggplot(aes(x = area_lbl, y = calidad, fill = sexo_lbl)) + geom_col(position = position_dodge(width = 0.7), width = 0.6) + geom_text( aes(label = percent(calidad, accuracy = 0.1)), position = position_dodge(width = 0.7), vjust = -0.4, size = 3.2 ) + scale_y_continuous(labels = percent, expand = expansion(mult = c(0, 0.12))) + scale_fill_manual(values = c(“Hombre” = “#264653”, “Mujer” = “#E9C46A”), name = NULL) + labs( title = “Calidad del empleo por área y sexo”, subtitle = “Promedios ponderados por factor de expansión (fexp)”, x = NULL, y = “% de ocupados con empleo de calidad” ) + theme_minimal()</p>
+<p>g3</p>
+<p>#Figura 4: Calidad del empleo según nivel educativo</p>
+<p>g4 &lt;- datos |&gt; group_by(educacion) |&gt; summarise( calidad = weighted.mean(calidad_empleo, fexp, na.rm = TRUE), .groups = “drop” ) |&gt; ggplot(aes(x = factor(educacion), y = calidad)) + geom_col(width = 0.55, fill = “#2A9D8F”) + geom_text( aes(label = percent(calidad, accuracy = 0.1)), vjust = -0.4, size = 3.2 ) + scale_y_continuous(labels = percent, expand = expansion(mult = c(0, 0.12))) + labs( title = “Calidad del empleo según nivel educativo”, subtitle = “Ponderado por factor de expansión (fexp)”, x = “Nivel educativo”, y = “% de ocupados con empleo de calidad” ) + theme_minimal()</p>
+<p>g4</p>
 
 
 </section>
