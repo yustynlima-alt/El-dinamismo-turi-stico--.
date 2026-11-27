@@ -1,20 +1,30 @@
 ---
 title: "Resultados Econométricos"
 author: "Andy Lima, Isaac Guevara"
+format:
+  html:
+    toc: true
+execute:
+  echo: true
+  warning: false
+  message: false
+crossref:
+  fig-prefix: ""
+  fig-title: ""
 ---
+
+```{r}
+#| label: setup
 library(readxl)
 library(dplyr)
 library(ggplot2)
 library(scales)
 library(forcats)
 library(ggrepel)
-
 # 1. Cargar la base actualizada
 datos <- read_excel("C:/Users/PERSONAL/Documents/GitHub/Turismo/datos/BASE DE DATOS.xlsx")
-
 # 2. Promedio nacional ponderado de empleo de calidad
 nac <- weighted.mean(datos$calidad_empleo, datos$fexp, na.rm = TRUE)
-
 # 3.Resumen provincial e índice de dinamismo turístico
 prov <- datos |>
   group_by(provincia) |>
@@ -45,8 +55,14 @@ pal_nivel <- c(
   "Dinamismo medio" = "#F4A261",
   "Dinamismo alto" = "#2A9D8F"
 )
+```
 
 #Figura 1: Calidad del empleo por provincia y dinamismo turístico
+
+```{r}
+#| label: fig-calidad-provincia
+#| fig-height: 7
+#| fig-width: 9
 
 g1 <- prov |>
   mutate(provincia = fct_reorder(provincia, calidad)) |>
@@ -73,10 +89,14 @@ g1 <- prov |>
   )
 
 g1
+```
 
 #Figura 2: Entradas de turismo vs. calidad del empleo
 
-library(ggrepel)
+```{r}
+#| label: fig-entradas-calidad
+#| fig-height: 5.5
+#| fig-width: 8.5
 
 g2 <- prov |>
   filter(!is.na(entradas_turismo), entradas_turismo > 0) |>
@@ -96,9 +116,15 @@ g2 <- prov |>
   theme_minimal()
 
 g2
-
+```
 
 #Figura 3:Calidad del empleo por área (urbano/rural) y sexo
+
+```{r}
+#| label: fig-area-sexo
+#| fig-height: 5
+#| fig-width: 7.5
+
 g3 <- datos |>
   mutate(
     sexo_lbl = factor(mujer, levels = c(0, 1), labels = c("Hombre", "Mujer")),
@@ -128,8 +154,14 @@ g3 <- datos |>
   theme_minimal()
 
 g3
+```
 
 #Figura 4: Calidad del empleo según nivel educativo
+
+```{r}
+#| label: fig-educacion
+#| fig-height: 5
+#| fig-width: 7.5
 
 g4 <- datos |>
   group_by(educacion) |>
@@ -154,3 +186,4 @@ g4 <- datos |>
   theme_minimal()
 
 g4
+```
