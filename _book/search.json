@@ -2,11 +2,11 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Apagones",
+    "title": "El dinamismo turístico y su relación con la calidad del empleo en Ecuador",
     "section": "",
-    "text": "Mi primer proyecto",
+    "text": "1 El dinamismo turístico y su relación con la calidad del empleo en Ecuador\n\n\n2 Introducción\nEn las últimas décadas, el turismo se ha posicionado como uno de los sectores económicos con mayor capacidad de dinamización territorial, atracción de inversiones y generación de empleo en el Ecuador. Sin embargo, en la literatura económica reciente existe un debate abierto no solo sobre la cantidad de puestos de trabajo que crea el sector, sino fundamentalmente sobre su calidad —caracterizada a menudo por la informalidad, la estacionalidad, los niveles de ingresos y el acceso a la seguridad social—.\nA nivel provincial, las disparidades en la infraestructura, la llegada de visitantes y la madurez de la oferta turística generan efectos heterogéneos sobre los mercados laborales locales. Mientras que algunas provincias presentan un alto dinamismo turístico, sus estructuras de empleo pueden diferir sustancialmente de aquellas con economías menos dependientes del sector.\nBajo este contexto, la presente investigación busca responder a la siguiente interrogante: ¿De qué manera el dinamismo turístico provincial incide en la calidad del empleo de los trabajadores en el Ecuador?\nPara dar respuesta a esta pregunta, el estudio plantea como objetivo principal estimar el impacto del dinamismo turístico sobre la probabilidad de acceder a un empleo de calidad en el Ecuador, utilizando los microdatos de la Encuesta Nacional de Empleo, Desempleo y Subempleo (ENEMDU) y estadísticas del Ministerio de Turismo. Metodológicamente, se implementa un modelo econométrico de respuesta binaria (Logit / Probit), incorporando variables de control sociodemográficas y geográficas como la educación, la edad, el sexo y el área geográfica.",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introducción</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Universidad Nacional de Loja</span>"
     ]
   },
   {
@@ -37,6 +37,16 @@
     "text": "Knuth, Donald E. 1984. “Literate Programming.” Comput.\nJ. (USA) 27 (2): 97–111. https://doi.org/10.1093/comjnl/27.2.97.",
     "crumbs": [
       "References"
+    ]
+  },
+  {
+    "objectID": "capitulos/introduccion.html",
+    "href": "capitulos/introduccion.html",
+    "title": "2  Introducción",
+    "section": "",
+    "text": "title: “El dinamismo turístico y su relación con la calidad del empleo en Ecuador” author: “Andy Lima”\nEn las últimas décadas, el turismo se ha posicionado como uno de los sectores económicos con mayor capacidad de dinamización territorial, atracción de inversiones y generación de empleo en el Ecuador. Sin embargo, en la literatura económica reciente existe un debate abierto no solo sobre la cantidad de puestos de trabajo que crea el sector, sino fundamentalmente sobre su calidad —caracterizada a menudo por la informalidad, la estacionalidad, los niveles de ingresos y el acceso a la seguridad social—.\nA nivel provincial, las disparidades en la infraestructura, la llegada de visitantes y la madurez de la oferta turística generan efectos heterogéneos sobre los mercados laborales locales. Mientras que algunas provincias presentan un alto dinamismo turístico…",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción</span>"
     ]
   }
 ]
