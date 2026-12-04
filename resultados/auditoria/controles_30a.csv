@@ -1,0 +1,16 @@
+"control","observado","esperado","correcto"
+"Dependencias concordantes",103,103,TRUE
+"Scripts econometricos correctos",12,12,TRUE
+"CSV finales concordantes",13,13,TRUE
+"Archivos del manuscrito concordantes",10,10,TRUE
+"Paginas HTML",8,8,TRUE
+"Tablas HTML",11,11,TRUE
+"Imagenes HTML",10,10,TRUE
+"Imagenes faltantes",0,0,TRUE
+"Errores HTML",0,0,TRUE
+"Documentos Word",1,1,TRUE
+"Tablas Word",11,11,TRUE
+"Imagenes Word",10,10,TRUE
+"Parrafos Word",817,1,TRUE
+"Articulos contrastados",50,50,TRUE
+"Referencias bibliograficas",56,56,TRUE

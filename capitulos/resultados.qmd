@@ -6,113 +6,113 @@ De los 161.906 registros de ocupados, la proporción ponderada de empleo adecuad
 
 **Tabla 1. Empleo adecuado nacional**
 
-|N       |Porcentaje |EE (pp) |IC 95 %       |
-|:-------|:----------|:-------|:-------------|
-|161.906 |38,50      |0,63    |37,27 a 39,73 |
+| N | Porcentaje | EE (pp) | IC 95 % |
+|-------------------:|-------------------:|-------------------:|---------------------------------------:|
+| 161.906 | 38,50 | 0,63 | 37,27 a 39,73 |
 
 *Fuente: cálculos propios con los resultados agregados de los scripts 07–12.*
 
 
 **Tabla 2. Descriptivos individuales**
 
-|Variable             |N       |Media ponderada |DE ponderada |
-|:--------------------|:-------|:---------------|:------------|
-|calidad_empleo       |161.906 |0,385           |0,487        |
-|indice_turistico     |161.906 |-0,009          |0,810        |
-|intensidad_turistica |161.906 |16,768          |18,636       |
-|edad                 |161.906 |41,716          |15,329       |
-|mujer                |161.906 |0,420           |0,494        |
-|urbano               |161.906 |0,644           |0,479        |
+| Variable | N | Media ponderada | DE ponderada |
+|:-----------------------------------|-------------------:|---------------------:|---------------------:|
+| Empleo adecuado | 161.906 | 0,385 | 0,487 |
+| Índice turístico | 161.906 | -0,009 | 0,810 |
+| Intensidad turística | 161.906 | 16,768 | 18,636 |
+| Edad | 161.906 | 41,716 | 15,329 |
+| Mujer | 161.906 | 0,420 | 0,494 |
+| Urbano | 161.906 | 0,644 | 0,479 |
 
 *Las variables binarias se expresan como proporciones; la intensidad se expresa por 10.000 habitantes.*
 
 
 **Tabla 3. Empleo adecuado por características**
 
-|Variable         |Categoría                    |N       |Empleo adecuado (%) |IC 95 %       |
-|:----------------|:----------------------------|:-------|:-------------------|:-------------|
-|sexo             |Hombre                       |90.355  |43,67               |41,97 a 45,36 |
-|sexo             |Mujer                        |71.551  |31,39               |30,15 a 32,62 |
-|area_residencia  |Rural                        |47.030  |22,36               |20,59 a 24,13 |
-|area_residencia  |Urbana                       |114.876 |47,43               |45,77 a 49,08 |
-|educacion_factor |Ninguno                      |3.373   |8,32                |6,03 a 10,61  |
-|educacion_factor |Centro de alfabetizacion     |286     |6,57                |0,62 a 12,51  |
-|educacion_factor |Educacion basica             |53.145  |23,41               |22,10 a 24,72 |
-|educacion_factor |Educacion media/bachillerato |57.541  |41,25               |39,67 a 42,83 |
-|educacion_factor |Superior                     |47.561  |66,76               |65,53 a 67,98 |
-|grupo_edad       |15-24                        |20.002  |23,93               |21,50 a 26,35 |
-|grupo_edad       |25-34                        |33.762  |46,64               |44,95 a 48,34 |
-|grupo_edad       |35-44                        |34.255  |47,87               |45,67 a 50,08 |
-|grupo_edad       |45-54                        |32.905  |43,72               |42,19 a 45,25 |
-|grupo_edad       |55-64                        |24.818  |32,85               |30,65 a 35,04 |
-|grupo_edad       |65 y mas                     |16.164  |13,85               |12,70 a 15,00 |
-|nivel_turistico  |Bajo                         |59.421  |37,89               |36,00 a 39,79 |
-|nivel_turistico  |Medio                        |34.589  |28,20               |26,25 a 30,15 |
-|nivel_turistico  |Alto                         |67.896  |46,72               |44,46 a 48,98 |
+| Variable | Categoría | N | Adecuado (%) | IC 95 % |
+|:--------------------|:------------------------------|---------------:|-------------:|-----------------:|
+| Sexo | Hombre | 90.355 | 43,67 | 41,97 a 45,36 |
+| Sexo | Mujer | 71.551 | 31,39 | 30,15 a 32,62 |
+| Área de residencia | Rural | 47.030 | 22,36 | 20,59 a 24,13 |
+| Área de residencia | Urbana | 114.876 | 47,43 | 45,77 a 49,08 |
+| Educación | Ninguno | 3.373 | 8,32 | 6,03 a 10,61 |
+| Educación | Centro de alfabetización | 286 | 6,57 | 0,62 a 12,51 |
+| Educación | Educación básica | 53.145 | 23,41 | 22,10 a 24,72 |
+| Educación | Educación media/bachillerato | 57.541 | 41,25 | 39,67 a 42,83 |
+| Educación | Superior | 47.561 | 66,76 | 65,53 a 67,98 |
+| Grupo de edad | 15-24 | 20.002 | 23,93 | 21,50 a 26,35 |
+| Grupo de edad | 25-34 | 33.762 | 46,64 | 44,95 a 48,34 |
+| Grupo de edad | 35-44 | 34.255 | 47,87 | 45,67 a 50,08 |
+| Grupo de edad | 45-54 | 32.905 | 43,72 | 42,19 a 45,25 |
+| Grupo de edad | 55-64 | 24.818 | 32,85 | 30,65 a 35,04 |
+| Grupo de edad | 65 y más | 16.164 | 13,85 | 12,70 a 15,00 |
+| Nivel turístico | Bajo | 59.421 | 37,89 | 36,00 a 39,79 |
+| Nivel turístico | Medio | 34.589 | 28,20 | 26,25 a 30,15 |
+| Nivel turístico | Alto | 67.896 | 46,72 | 44,46 a 48,98 |
 
 *Fuente: cálculos propios con los resultados agregados de los scripts 07–12.*
 
 
-![Empleo adecuado por nivel educativo](../resultados/graficos/finales/empleo_educacion.png){width=95%}
+![Figura 1. Empleo adecuado por nivel educativo](../resultados/graficos/finales/empleo_educacion.png){width=100%}
 
 ## Diferencias provinciales
 
 
 **Tabla 4. Intensidad turística y empleo adecuado por provincia**
 
-|Provincia                      |Registros |Por 10.000 hab. |Empleo adecuado (%) |N      |
-|:------------------------------|:---------|:---------------|:-------------------|:------|
-|Galápagos                      |922       |306,50          |61,48               |1.528  |
-|Pichincha                      |13.847    |42,32           |56,78               |22.280 |
-|Napo                           |471       |34,00           |12,09               |3.486  |
-|Santa Elena                    |959       |23,77           |32,10               |5.612  |
-|Pastaza                        |267       |22,43           |24,67               |3.723  |
-|Azuay                          |1.749     |21,04           |46,04               |14.615 |
-|Tungurahua                     |1.038     |17,92           |31,15               |14.478 |
-|Morona Santiago                |330       |15,99           |9,78                |2.174  |
-|Loja                           |604       |12,14           |27,96               |5.615  |
-|Imbabura                       |550       |11,13           |31,21               |7.681  |
-|Sucumbíos                      |228       |11,11           |29,56               |4.000  |
-|Manabí                         |1.746     |10,27           |30,05               |3.244  |
-|Cañar                          |241       |10,15           |32,83               |3.129  |
-|Orellana                       |189       |9,80            |17,98               |3.964  |
-|Chimborazo                     |456       |9,33            |21,99               |3.682  |
-|Zamora Chinchipe               |108       |9,18            |32,65               |3.274  |
-|Guayas                         |3.775     |7,96            |42,40               |19.169 |
-|Cotopaxi                       |321       |6,56            |26,23               |3.788  |
-|El Oro                         |482       |6,44            |44,31               |16.506 |
-|Santo Domingo de los Tsáchilas |294       |5,62            |39,89               |3.033  |
-|Bolívar                        |105       |5,14            |25,24               |2.546  |
-|Esmeraldas                     |299       |4,97            |27,52               |8.182  |
-|Carchi                         |74        |4,16            |25,63               |3.419  |
-|Los Ríos                       |263       |2,72            |33,09               |2.778  |
+| Provincia | Registros | Por 10.000 hab. | Adecuado (%) | N |
+|:--------------------------------|---------------:|---------------:|------------------:|---------------:|
+| Galápagos | 922 | 306,50 | 61,48 | 1.528 |
+| Pichincha | 13.847 | 42,32 | 56,78 | 22.280 |
+| Napo | 471 | 34,00 | 12,09 | 3.486 |
+| Santa Elena | 959 | 23,77 | 32,10 | 5.612 |
+| Pastaza | 267 | 22,43 | 24,67 | 3.723 |
+| Azuay | 1.749 | 21,04 | 46,04 | 14.615 |
+| Tungurahua | 1.038 | 17,92 | 31,15 | 14.478 |
+| Morona Santiago | 330 | 15,99 | 9,78 | 2.174 |
+| Loja | 604 | 12,14 | 27,96 | 5.615 |
+| Imbabura | 550 | 11,13 | 31,21 | 7.681 |
+| Sucumbíos | 228 | 11,11 | 29,56 | 4.000 |
+| Manabí | 1.746 | 10,27 | 30,05 | 3.244 |
+| Cañar | 241 | 10,15 | 32,83 | 3.129 |
+| Orellana | 189 | 9,80 | 17,98 | 3.964 |
+| Chimborazo | 456 | 9,33 | 21,99 | 3.682 |
+| Zamora Chinchipe | 108 | 9,18 | 32,65 | 3.274 |
+| Guayas | 3.775 | 7,96 | 42,40 | 19.169 |
+| Cotopaxi | 321 | 6,56 | 26,23 | 3.788 |
+| El Oro | 482 | 6,44 | 44,31 | 16.506 |
+| Santo Domingo de los Tsáchilas | 294 | 5,62 | 39,89 | 3.033 |
+| Bolívar | 105 | 5,14 | 25,24 | 2.546 |
+| Esmeraldas | 299 | 4,97 | 27,52 | 8.182 |
+| Carchi | 74 | 4,16 | 25,63 | 3.419 |
+| Los Ríos | 263 | 2,72 | 33,09 | 2.778 |
 
 *Fuente: cálculos propios con los resultados agregados de los scripts 07–12.*
 
 
-![Intensidad de oferta turística registrada por provincia](../resultados/graficos/finales/intensidad_turistica_provincial.png){width=95%}
+![Figura 2. Intensidad de oferta turística registrada por provincia](../resultados/graficos/finales/intensidad_turistica_provincial.png){width=100%}
 
 
-![Empleo adecuado provincial e intervalos de confianza](../resultados/graficos/finales/empleo_provincial_ic95.png){width=95%}
+![Figura 3. Empleo adecuado provincial e intervalos de confianza](../resultados/graficos/finales/empleo_provincial_ic95.png){width=100%}
 
 
 **Tabla 5. Correlación provincial sin ponderación por población**
 
-|Método                 | Provincias|Correlación |
-|:----------------------|----------:|:-----------|
-|Pearson                |         24|0,404       |
-|Spearman               |         24|0,090       |
-|Pearson sin Galapagos  |         23|0,053       |
-|Spearman sin Galapagos |         23|-0,034      |
+| Método | Provincias | Correlación |
+|:---------------------------------------------------|----------------------:|------------------------:|
+| Pearson | 24 | 0,404 |
+| Spearman | 24 | 0,090 |
+| Pearson sin Galápagos | 23 | 0,053 |
+| Spearman sin Galápagos | 23 | -0,034 |
 
 *Fuente: cálculos propios con los resultados agregados de los scripts 07–12.*
 
 La comparación descriptiva es ecológica y no equivale al modelo individual ajustado. La correlación cambia sustancialmente al excluir Galápagos.
 
-![Asociación descriptiva provincial](../resultados/graficos/finales/asociacion_turismo_empleo.png){width=95%}
+![Figura 4. Asociación descriptiva provincial](../resultados/graficos/finales/asociacion_turismo_empleo.png){width=100%}
 
 
-![Empleo adecuado según nivel de intensidad turística](../resultados/graficos/finales/empleo_intensidad_ic95.png){width=95%}
+![Figura 5. Empleo adecuado según nivel de intensidad turística](../resultados/graficos/finales/empleo_intensidad_ic95.png){width=100%}
 
 ## Modelos econométricos
 
@@ -120,64 +120,64 @@ El Logit ajustado presenta un coeficiente de 0,2850 y un AME de 5,31 puntos porc
 
 **Tabla 6. Coeficiente turístico por modelo y método de inferencia**
 
-|Modelo          |Inferencia     |Coeficiente |EE     |p        |AME (pp) |IC AME 95 %  |
-|:---------------|:--------------|:-----------|:------|:--------|:--------|:------------|
-|Logit simple    |Taylor ENEMDU  |0,3450      |0,0246 |< 0,0001 |8,02     |6,95 a 9,09  |
-|Logit simple    |HC1 provincial |0,3450      |0,1391 |0,0209   |8,02     |1,51 a 14,53 |
-|Logit ajustado  |Taylor ENEMDU  |0,2850      |0,0332 |< 0,0001 |5,31     |4,06 a 6,56  |
-|Logit ajustado  |HC1 provincial |0,2850      |0,0812 |0,0019   |5,31     |2,10 a 8,52  |
-|Probit ajustado |Taylor ENEMDU  |0,1693      |0,0204 |< 0,0001 |5,29     |4,01 a 6,58  |
-|Probit ajustado |HC1 provincial |0,1693      |0,0502 |0,0026   |5,29     |1,98 a 8,61  |
-|Lineal ajustado |Taylor ENEMDU  |0,0572      |0,0063 |< 0,0001 |5,72     |4,48 a 6,96  |
-|Lineal ajustado |HC1 provincial |0,0572      |0,0162 |0,0018   |5,72     |2,36 a 9,08  |
+| Modelo | Inferencia | Coef. | EE | p | AME (pp) | IC 95 % AME |
+|:--------------|:--------------|------------:|-----------:|-------------:|---------:|--------------------:|
+| Logit simple | Taylor ENEMDU | 0,3450 | 0,0246 | < 0,0001 | 8,02 | 6,95 a 9,09 |
+| Logit simple | HC1 provincial | 0,3450 | 0,1391 | 0,0209 | 8,02 | 1,51 a 14,53 |
+| Logit ajustado | Taylor ENEMDU | 0,2850 | 0,0332 | < 0,0001 | 5,31 | 4,06 a 6,56 |
+| Logit ajustado | HC1 provincial | 0,2850 | 0,0812 | 0,0019 | 5,31 | 2,10 a 8,52 |
+| Probit ajustado | Taylor ENEMDU | 0,1693 | 0,0204 | < 0,0001 | 5,29 | 4,01 a 6,58 |
+| Probit ajustado | HC1 provincial | 0,1693 | 0,0502 | 0,0026 | 5,29 | 1,98 a 8,61 |
+| Lineal ajustado | Taylor ENEMDU | 0,0572 | 0,0063 | < 0,0001 | 5,72 | 4,48 a 6,96 |
+| Lineal ajustado | HC1 provincial | 0,0572 | 0,0162 | 0,0018 | 5,72 | 2,36 a 9,08 |
 
-*Los coeficientes Logit, Probit y lineal tienen escalas distintas. Los AME se presentan en pp.*
+*Los coeficientes Logit, Probit y lineal tienen escalas distintas. Coef. = coeficiente; EE = error estándar; AME = efecto marginal promedio; pp = puntos porcentuales; IC = intervalo de confianza.*
 
 
-![Efectos marginales promedio por especificación](../resultados/graficos/finales/efectos_marginales_10.png){width=95%}
+![Figura 6. Efectos marginales promedio por especificación](../resultados/graficos/finales/efectos_marginales_10.png){width=100%}
 
 ## Robustez e influencia provincial
 
 
 **Tabla 7. Sensibilidad de la estimación turística**
 
-|Escenario                     |N       |Coeficiente |p      |AME (pp) |IC AME 95 %  |
-|:-----------------------------|:-------|:-----------|:------|:--------|:------------|
-|Principal: 24 provincias      |161.906 |0,2850      |0,0019 |5,31     |2,10 a 8,52  |
-|Poblacion 2025                |161.906 |0,2847      |0,0019 |5,30     |2,10 a 8,51  |
-|RUC + codigo ratificado       |161.906 |0,2866      |0,0022 |5,34     |2,05 a 8,63  |
-|Todos los estados de registro |161.906 |0,2867      |0,0020 |5,34     |2,08 a 8,60  |
-|Alojamiento ratificado        |161.906 |0,0515      |0,5453 |0,97     |-2,34 a 4,28 |
-|Alojamiento por RUC + codigo  |161.906 |0,0501      |0,5539 |0,94     |-2,35 a 4,24 |
-|Oferta absoluta               |161.906 |0,2069      |0,0031 |3,85     |1,38 a 6,32  |
-|Solo empleo clasificado       |161.456 |0,2843      |0,0018 |5,28     |2,09 a 8,47  |
-|Sin galapagos                 |160.378 |0,2868      |0,0025 |5,34     |2,02 a 8,66  |
-|Sin pichincha                 |139.626 |0,0860      |0,5397 |1,55     |-3,63 a 6,73 |
+| Escenario | N | Coef. | p | AME (pp) | IC 95 % AME |
+|:--------------------------|--------------:|-------------:|------------:|----------:|-------------------:|
+| Principal: 24 provincias | 161.906 | 0,2850 | 0,0019 | 5,31 | 2,10 a 8,52 |
+| Población 2025 | 161.906 | 0,2847 | 0,0019 | 5,30 | 2,10 a 8,51 |
+| RUC + código ratificado | 161.906 | 0,2866 | 0,0022 | 5,34 | 2,05 a 8,63 |
+| Todos los estados de registro | 161.906 | 0,2867 | 0,0020 | 5,34 | 2,08 a 8,60 |
+| Alojamiento ratificado | 161.906 | 0,0515 | 0,5453 | 0,97 | -2,34 a 4,28 |
+| Alojamiento por RUC + código | 161.906 | 0,0501 | 0,5539 | 0,94 | -2,35 a 4,24 |
+| Oferta absoluta | 161.906 | 0,2069 | 0,0031 | 3,85 | 1,38 a 6,32 |
+| Solo empleo clasificado | 161.456 | 0,2843 | 0,0018 | 5,28 | 2,09 a 8,47 |
+| Sin Galápagos | 160.378 | 0,2868 | 0,0025 | 5,34 | 2,02 a 8,66 |
+| Sin Pichincha | 139.626 | 0,0860 | 0,5397 | 1,55 | -3,63 a 6,73 |
 
 *Inferencia HC1 provincial. Cada indicador alternativo tiene su propia escala; los AME de submuestras se promedian sobre sus propios ocupados.*
 
 
-![Robustez del modelo Logit ajustado](../resultados/graficos/finales/robustez_modelos_11.png){width=95%}
+![Figura 7. Robustez del modelo Logit ajustado](../resultados/graficos/finales/robustez_modelos_11.png){width=100%}
 
 
-![Influencia de cada provincia](../resultados/graficos/finales/influencia_provincial_11.png){width=95%}
+![Figura 8. Influencia de cada provincia](../resultados/graficos/finales/influencia_provincial_11.png){width=100%}
 
 
-![Sensibilidad a Pichincha y Galápagos](../resultados/graficos/finales/sensibilidad_pichincha_galapagos.png){width=95%}
+![Figura 9. Sensibilidad a Pichincha y Galápagos](../resultados/graficos/finales/sensibilidad_pichincha_galapagos.png){width=100%}
 
 
 **Tabla 8. Inferencia del coeficiente principal**
 
-|Método               |Coeficiente |EE     |   gl|p        |IC 95 %          |
-|:--------------------|:-----------|:------|----:|:--------|:----------------|
-|Taylor ENEMDU        |0,2850      |0,0332 | 7621|< 0,0001 |0,2199 a 0,3502  |
-|HC1 provincial       |0,2850      |0,0812 |   23|0,0019   |0,1170 a 0,4531  |
-|Jackknife provincial |0,2850      |0,2011 |   23|0,1698   |-0,1310 a 0,7011 |
+| Método | Coef. | EE | gl | p | IC 95 % |
+|:------------------------|-------------:|------------:|-----------:|------------:|----------------------:|
+| Taylor ENEMDU | 0,2850 | 0,0332 | 7621 | < 0,0001 | 0,2199 a 0,3502 |
+| HC1 provincial | 0,2850 | 0,0812 | 23 | 0,0019 | 0,1170 a 0,4531 |
+| Jackknife provincial | 0,2850 | 0,2011 | 23 | 0,1698 | -0,1310 a 0,7011 |
 
 *Fuente: cálculos propios con los resultados agregados de los scripts 07–12.*
 
 
-![Comparación de métodos de inferencia](../resultados/graficos/finales/inferencia_modelo_principal.png){width=95%}
+![Figura 10. Comparación de métodos de inferencia](../resultados/graficos/finales/inferencia_modelo_principal.png){width=100%}
 
 El jackknife arroja p = 0,1698. Al excluir Pichincha, el AME disminuye a 1,55 pp y el valor p del coeficiente es 0,5397. Los 24 modelos de exclusión conservan el signo positivo, pero el resultado no es significativo bajo todos los métodos ni todas las mediciones.
 
@@ -188,62 +188,64 @@ Estado CR2: Pendiente. CR2 omitido para proteger memoria; CV3J permanece disponi
 
 **Tabla 9. Coeficientes completos del Logit ajustado (HC1)**
 
-|Término                                      |Coeficiente |EE     |p        |Razón de momios |
-|:--------------------------------------------|:-----------|:------|:--------|:---------------|
-|(Intercept)                                  |-5,1328     |0,3197 |< 0,0001 |0,0059          |
-|indice_turistico                             |0,2850      |0,0812 |0,0019   |1,3298          |
-|edad                                         |0,1939      |0,0108 |< 0,0001 |1,2140          |
-|edad_cuadrado                                |-0,0022     |0,0001 |< 0,0001 |0,9978          |
-|mujer                                        |-0,8719     |0,0771 |< 0,0001 |0,4182          |
-|urbano                                       |0,6606      |0,1101 |< 0,0001 |1,9360          |
-|educacion_factorNinguno                      |-0,7181     |0,1176 |< 0,0001 |0,4877          |
-|educacion_factorCentro de alfabetizacion     |-0,4067     |0,3516 |0,2592   |0,6658          |
-|educacion_factorEducacion media/bachillerato |0,8149      |0,0493 |< 0,0001 |2,2589          |
-|educacion_factorSuperior                     |1,8200      |0,0814 |< 0,0001 |6,1718          |
+OR = razón de momios; educación básica es la categoría de referencia.
+
+| Término | Coef. | EE | p | OR |
+|:---------------------------------------|--------------:|--------------:|--------------:|--------------:|
+| Constante | -5,1328 | 0,3197 | < 0,0001 | 0,0059 |
+| Índice turístico | 0,2850 | 0,0812 | 0,0019 | 1,3298 |
+| Edad | 0,1939 | 0,0108 | < 0,0001 | 1,2140 |
+| Edad² | -0,0022 | 0,0001 | < 0,0001 | 0,9978 |
+| Mujer | -0,8719 | 0,0771 | < 0,0001 | 0,4182 |
+| Urbano | 0,6606 | 0,1101 | < 0,0001 | 1,9360 |
+| Educación: ninguna | -0,7181 | 0,1176 | < 0,0001 | 0,4877 |
+| Educación: alfabetización | -0,4067 | 0,3516 | 0,2592 | 0,6658 |
+| Educación: media/bachillerato | 0,8149 | 0,0493 | < 0,0001 | 2,2589 |
+| Educación: superior | 1,8200 | 0,0814 | < 0,0001 | 6,1718 |
 
 *Fuente: cálculos propios con los resultados agregados de los scripts 07–12.*
 
 
 **Tabla 10. Exclusiones provinciales**
 
-|Provincia                      |Coeficiente |p      |AME (pp) |
-|:------------------------------|:-----------|:------|:--------|
-|pichincha                      |0,0860      |0,5397 |1,55     |
-|azuay                          |0,2626      |0,0148 |4,89     |
-|chimborazo                     |0,2774      |0,0017 |5,23     |
-|manabi                         |0,2777      |0,0008 |5,20     |
-|esmeraldas                     |0,2786      |0,0029 |5,21     |
-|orellana                       |0,2836      |0,0019 |5,31     |
-|bolivar                        |0,2838      |0,0022 |5,30     |
-|carchi                         |0,2840      |0,0023 |5,31     |
-|imbabura                       |0,2845      |0,0017 |5,31     |
-|loja                           |0,2850      |0,0015 |5,34     |
-|sucumbios                      |0,2851      |0,0019 |5,32     |
-|zamora chinchipe               |0,2860      |0,0020 |5,33     |
-|canar                          |0,2866      |0,0021 |5,35     |
-|galapagos                      |0,2868      |0,0025 |5,34     |
-|cotopaxi                       |0,2883      |0,0018 |5,41     |
-|pastaza                        |0,2884      |0,0016 |5,38     |
-|morona santiago                |0,2893      |0,0012 |5,42     |
-|tungurahua                     |0,2899      |0,0011 |5,43     |
-|santo domingo de los tsachilas |0,2910      |0,0020 |5,41     |
-|napo                           |0,2998      |0,0006 |5,61     |
-|el oro                         |0,2999      |0,0016 |5,55     |
-|santa elena                    |0,3010      |0,0003 |5,59     |
-|guayas                         |0,3053      |0,0033 |5,47     |
-|los rios                       |0,3213      |0,0005 |5,97     |
+| Provincia | Coef. | p | AME (pp) |
+|:--------------------------------------------|-------------------:|----------------:|-----------------:|
+| Pichincha | 0,0860 | 0,5397 | 1,55 |
+| Azuay | 0,2626 | 0,0148 | 4,89 |
+| Chimborazo | 0,2774 | 0,0017 | 5,23 |
+| Manabí | 0,2777 | 0,0008 | 5,20 |
+| Esmeraldas | 0,2786 | 0,0029 | 5,21 |
+| Orellana | 0,2836 | 0,0019 | 5,31 |
+| Bolívar | 0,2838 | 0,0022 | 5,30 |
+| Carchi | 0,2840 | 0,0023 | 5,31 |
+| Imbabura | 0,2845 | 0,0017 | 5,31 |
+| Loja | 0,2850 | 0,0015 | 5,34 |
+| Sucumbíos | 0,2851 | 0,0019 | 5,32 |
+| Zamora Chinchipe | 0,2860 | 0,0020 | 5,33 |
+| Cañar | 0,2866 | 0,0021 | 5,35 |
+| Galápagos | 0,2868 | 0,0025 | 5,34 |
+| Cotopaxi | 0,2883 | 0,0018 | 5,41 |
+| Pastaza | 0,2884 | 0,0016 | 5,38 |
+| Morona Santiago | 0,2893 | 0,0012 | 5,42 |
+| Tungurahua | 0,2899 | 0,0011 | 5,43 |
+| Santo Domingo de los Tsáchilas | 0,2910 | 0,0020 | 5,41 |
+| Napo | 0,2998 | 0,0006 | 5,61 |
+| El Oro | 0,2999 | 0,0016 | 5,55 |
+| Santa Elena | 0,3010 | 0,0003 | 5,59 |
+| Guayas | 0,3053 | 0,0033 | 5,47 |
+| Los Ríos | 0,3213 | 0,0005 | 5,97 |
 
 *Fuente: cálculos propios con los resultados agregados de los scripts 07–12.*
 
 
 **Tabla 11. Diagnósticos de ajuste**
 
-|Modelo          |Brier ponderado |Predicciones fuera de [0,1] |
-|:---------------|:---------------|:---------------------------|
-|Logit simple    |0,2323          |0                           |
-|Logit ajustado  |0,1861          |0                           |
-|Probit ajustado |0,1863          |0                           |
-|Lineal ajustado |0,1884          |4.654                       |
+| Modelo | Brier ponderado | Pred. fuera de [0,1] |
+|:---------------------------------------|--------------------------:|--------------------------------:|
+| Logit simple | 0,2323 | 0 |
+| Logit ajustado | 0,1861 | 0 |
+| Probit ajustado | 0,1863 | 0 |
+| Lineal ajustado | 0,1884 | 4.654 |
 
 *Diagnósticos dentro de la muestra; no son evidencia de desempeño predictivo externo.*
 

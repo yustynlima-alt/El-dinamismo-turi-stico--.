@@ -6,3 +6,9 @@ Investigación sobre la asociación entre intensidad de oferta turística regist
 
 Versión integrada para revisión académica. El análisis es asociativo y el contraste de literatura es parcial. Las limitaciones y los pendientes documentales se mantienen explícitos.
 
+## Resumen
+
+Este estudio analiza la asociación entre la intensidad provincial de la oferta turística registrada y el empleo adecuado de las personas ocupadas en Ecuador. Utiliza la ENEMDU anual 2025, el catastro turístico y proyecciones poblacionales de las 24 provincias. La estrategia combina diseño muestral complejo, modelos de elección binaria y pruebas de sensibilidad territorial. El Logit ajustado presenta una asociación positiva (AME: 5,31 puntos porcentuales), cuya significancia es sensible a la medición del turismo, la exclusión de Pichincha y el método de inferencia jackknife. Los resultados son asociativos y no identifican causalidad.
+
+**Palabras clave:** turismo; empleo adecuado; Ecuador; diseño muestral; Logit.
+

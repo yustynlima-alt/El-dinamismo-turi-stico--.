@@ -3,7 +3,7 @@
 
 ## Asociación entre oferta turística y empleo adecuado
 
-La muestra comprende 161.906 registros de personas ocupadas en 24 provincias. El porcentaje ponderado de empleo adecuado es 38,50 %. En el Logit ajustado, una unidad adicional del índice turístico se asocia con una derivada promedio de 5,31 puntos porcentuales en la probabilidad de empleo adecuado. El coeficiente es 0,2850 y su valor p HC1 provincial es 0,001886.
+La muestra comprende 161.906 registros de personas ocupadas en 24 provincias. El porcentaje ponderado de empleo adecuado es 38,50 %. En el Logit ajustado, el efecto marginal promedio es de 5,31 puntos porcentuales por unidad del índice turístico estandarizado. Esta derivada local ponderada no equivale a un cambio discreto exacto ni identifica un efecto causal. El coeficiente es 0,2850 y su valor p HC1 provincial es 0,001886.
 
 La dirección positiva es compatible con el papel del turismo en la generación de empleo descrito por @nguyen2025. No obstante, esa comparación es conceptual: el empleo agregado internacional y el empleo adecuado individual son resultados distintos. El antecedente ecuatoriano de @quintana2024 aporta contexto sectorial, pero no valida la magnitud de nuestro coeficiente.
 
@@ -31,13 +31,13 @@ Este resultado es compatible con la necesidad de cautela planteada por @bulchand
 
 Las brechas descriptivas por sexo y educación deben interpretarse como diferencias observadas entre ocupados. @linthon2024 y @casado2016 aportan antecedentes sobre composición individual y ocupacional, mientras @genero_indice y @sudamerica_mujeres distinguen calidad del trabajo y participación femenina.
 
-La heterogeneidad sectorial es consistente con la necesidad de distinguir actividades turísticas (@subsectores_ingresos). La estacionalidad y las condiciones de contratación discutidas por @rimini_temporales y @trabajo_decente_hotel constituyen posibles dimensiones de análisis futuro que nuestro indicador transversal no mide directamente.
+La heterogeneidad sectorial es consistente con la necesidad de distinguir actividades turísticas [@subsectores_ingresos]. La estacionalidad y las condiciones de contratación discutidas por @rimini_temporales y @trabajo_decente_hotel constituyen posibles dimensiones de análisis futuro que nuestro indicador transversal no mide directamente.
 
 La alta intensidad registrada de Galápagos debe distinguirse de su influencia en el modelo ajustado. @burbano2021 documenta que la transición hacia actividades turísticas depende de oportunidades y barreras locales. Los antecedentes amazónicos y de Quevedo [@aucancela2025; @castro2024] refuerzan la conveniencia de considerar el contexto territorial, sin explicar por sí mismos la influencia de Pichincha.
 
-Las diferencias laborales por edad y educación son compatibles con la heterogeneidad estudiada por @quintero2025 y @vera2026. Las dimensiones de seguridad, derechos y satisfacción examinadas por @alcivar2020, @wang2024 y @choy1995 muestran el alcance limitado del empleo adecuado como aproximación a calidad laboral. La movilidad entre sectores descrita por @atraccion_hotel es una posible línea de análisis futuro, no un mecanismo comprobado en este estudio.
+Las diferencias laborales por edad y educación son compatibles con la heterogeneidad estudiada por @quintero2025 y @vera2026. Las dimensiones de seguridad, derechos y satisfacción examinadas por @alcivar2020, @wang2024 y @choy1995 muestran el alcance limitado del empleo adecuado como aproximación a calidad laboral. La asociación entre vacantes y salarios de la hotelería estadounidense y la rotación voluntaria en otros sectores descrita por @atraccion_hotel constituye una posible línea de análisis futuro; no demuestra movilidad individual hacia el turismo ni un mecanismo comprobado en este estudio.
 
-La investigación de @cuenca_alojamiento evidencia barreras de género en la hotelería ecuatoriana. Las diferencias ocupacionales en Brasil [@brasil_genero] y las desigualdades salariales por subsector [@brecha_distribucion] respaldan la necesidad de no tratar la oferta turística como homogénea. No permiten atribuir causalmente nuestras brechas individuales al turismo.
+La investigación cualitativa de @cuenca_alojamiento identifica barreras de género en hoteles de Cuenca; su alcance local no permite generalizar prevalencias al conjunto de Ecuador. Las diferencias ocupacionales en Brasil [@brasil_genero] y las desigualdades salariales por subsector [@brecha_distribucion] respaldan la necesidad de no tratar la oferta turística como homogénea. No permiten atribuir causalmente nuestras brechas individuales al turismo.
 
 Las dimensiones no monetarias destacadas por @calidad_desempaquetada y las condiciones de trabajo estudiadas por @cruceros_calidad refuerzan la distinción entre empleo adecuado y calidad laboral multidimensional. Las implicaciones de política deben interpretarse considerando la incertidumbre del jackknife y la influencia de Pichincha.
 

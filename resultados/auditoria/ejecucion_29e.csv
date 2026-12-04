@@ -1,0 +1,13 @@
+"script","estado","segundos"
+"01_auditoria_datos.R","Correcto",19.09
+"02_preparacion_base.R","Correcto",19.3
+"05_validacion_microdatos.R","Correcto",30.41
+"03_validacion_fuentes.R","Correcto",12.54
+"05b_validacion_esi.R","Correcto",35.44
+"06_reconstruccion_base.R","Correcto",22.78
+"07_indice_turistico.R","Correcto",16.58
+"08_diseno_muestral.R","Correcto",30.71
+"09_estadisticas_descriptivas.R","Correcto",26.46
+"10_modelos_econometricos.R","Correcto",41.74
+"11_pruebas_robustez.R","Correcto",13.33
+"12_tablas_graficos_finales.R","Correcto",7.04

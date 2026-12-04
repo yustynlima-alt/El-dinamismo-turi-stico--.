@@ -77,11 +77,62 @@ bib <- c(bib,'',
  '  author = {{Instituto Nacional de Estadística y Censos}},',
  '  title = {{Registro estadístico de entradas y salidas internacionales}},',
  '  url = {https://www.ecuadorencifras.gob.ec/entradas-y-salidas-internacionales/}', '}')
+# 27D: saneamiento editorial al integrar; conservar matrices de evidencia originales.
+# Los valores list(...) son fechas serializadas, no numeros de fasciculo confirmados.
+bib <- bib[!grepl('^[[:space:]]*number = [{]list[(]',bib)]
+bib <- gsub('&amp;','&',bib,fixed=TRUE)
+bib <- gsub("Universidade Federal de Minas Gerais (Brasil) and Sousa, Ana Letícia and Gonçalves, Caio César Soares and Fundação João Pinheiro (Brasil) and Faria, Diomira Maria Cicci Pinto and Universidade Federal de Minas Gerais (Brasil)","Sousa, Ana Letícia and Gonçalves, Caio César Soares and Faria, Diomira Maria Cicci Pinto",bib,fixed=TRUE)
+bib <- gsub('DARVIDOU, Konstantia and SISKOS, Evangelos',
+            'Darvidou, Konstantia and Siskos, Evangelos',bib,fixed=TRUE)
+# 28E: ajustes bibliograficos permanentes, sin modificar las cifras.
+reemplazar_28e <- function(x, anterior, nuevo) {
+  stopifnot(sum(grepl(anterior, x, fixed=TRUE)) == 1L)
+  sub(anterior, nuevo, x, fixed=TRUE)
+}
+marco <- reemplazar_28e(marco,
+  "@choy1995 ilustra que las remuneraciones y la satisfacción laboral no tienen por qué evolucionar de la misma manera.",
+  "En los empleos turísticos de Hawái estudiados por @choy1995 coexistieron remuneraciones heterogéneas y elevada satisfacción laboral.")
+marco <- reemplazar_28e(marco,
+  "@alcivar2020 documenta carencias en prevención de riesgos laborales en Ecuador, una dimensión no observada en nuestra definición binaria.",
+  "@alcivar2020 documenta carencias en prevención de riesgos laborales en Ecuador con información de 2018, una dimensión no observada en nuestra definición binaria.")
+marco <- reemplazar_28e(marco,
+  "[@brecha_espana; @genero_salarios2023; @oliver_sard].",
+  "[@brecha_espana; @oliver_sard]. Por separado, @genero_salarios2023 examina mediante PLS-SEM la relación de los salarios con el capital humano, las condiciones laborales y el mercado, y reporta diferencias reducidas por género.")
+marco <- reemplazar_28e(marco,
+  "@bakas2018 y @mooney2020 aportan perspectivas críticas sobre las normas de género en el turismo.",
+  "@bakas2018 y @mooney2020 aportan perspectivas críticas sobre las normas de género en el turismo; el segundo trabajo cuestiona los enfoques que reproducen estereotipos, sin estimar una magnitud econométrica para Ecuador.")
+marco <- reemplazar_28e(marco,
+  "@elasticidades_turismo muestra que las elasticidades laborales varían entre países.",
+  "@elasticidades_turismo documenta heterogeneidad de las elasticidades laborales entre países y una estimación de referencia positiva pero imprecisa.")
+marco <- reemplazar_28e(marco,
+  "La revisión de literatura comprende 50 artículos temáticos contrastados mediante resúmenes o secciones disponibles. No constituye una revisión sistemática ni acredita la lectura integral de todos los textos. La matriz documental permite identificar la fuente, el alcance y las limitaciones de cada contraste.",
+  "La revisión de literatura comprende 50 artículos temáticos. El contraste documental al 3 de diciembre de 2026 registra 8 artículos con secciones o extractos sustantivos y 42 con resúmenes o extractos parciales. Ninguna lectura integral está certificada. No constituye una revisión sistemática. Las matrices de contraste 28C y 28D documentan las fuentes, el alcance y las limitaciones de la evidencia consultada.")
+disc <- reemplazar_28e(disc,
+  "La movilidad entre sectores descrita por @atraccion_hotel es una posible línea de análisis futuro, no un mecanismo comprobado en este estudio.",
+  "La asociación entre vacantes y salarios de la hotelería estadounidense y la rotación voluntaria en otros sectores descrita por @atraccion_hotel constituye una posible línea de análisis futuro; no demuestra movilidad individual hacia el turismo ni un mecanismo comprobado en este estudio.")
+disc <- reemplazar_28e(disc,
+  "La investigación de @cuenca_alojamiento evidencia barreras de género en la hotelería ecuatoriana.",
+  "La investigación cualitativa de @cuenca_alojamiento identifica barreras de género en hoteles de Cuenca; su alcance local no permite generalizar prevalencias al conjunto de Ecuador.")
+disc <- reemplazar_28e(disc,
+  "(@subsectores_ingresos)",
+  "[@subsectores_ingresos]")
+disc <- reemplazar_28e(disc,
+  "En el Logit ajustado, una unidad adicional del índice turístico se asocia con una derivada promedio de 5,31 puntos porcentuales en la probabilidad de empleo adecuado.",
+  "En el Logit ajustado, el efecto marginal promedio es de 5,31 puntos porcentuales por unidad del índice turístico estandarizado. Esta derivada local ponderada no equivale a un cambio discreto exacto ni identifica un efecto causal.")
+# Usar el anio del numero definitivo (64, 2026/1); la ficha temprana cita 2024.
+i28e <- which(trimws(bib) == "@article{carriel_informalidad,")
+stopifnot(length(i28e) == 1L)
+f28e <- which(seq_along(bib) > i28e & trimws(bib) == "}")[1L]
+stopifnot(!is.na(f28e))
+bib[i28e:f28e] <- reemplazar_28e(bib[i28e:f28e], "year = {2024}", "year = {2026}")
 # 2. Introduccion y metodologia coherentes con el diseno transversal.
 index <- c('# Presentación {-}','',
  'Universidad Nacional de Loja — Carrera de Economía.','',
  'Investigación sobre la asociación entre intensidad de oferta turística registrada y empleo adecuado en Ecuador, con datos laborales de 2025.','',
- 'Versión integrada para revisión académica. El análisis es asociativo y el contraste de literatura es parcial. Las limitaciones y los pendientes documentales se mantienen explícitos.','')
+ 'Versión integrada para revisión académica. El análisis es asociativo y el contraste de literatura es parcial. Las limitaciones y los pendientes documentales se mantienen explícitos.','',
+ '## Resumen','',
+ sprintf('Este estudio analiza la asociación entre la intensidad provincial de la oferta turística registrada y el empleo adecuado de las personas ocupadas en Ecuador. Utiliza la ENEMDU anual 2025, el catastro turístico y proyecciones poblacionales de las 24 provincias. La estrategia combina diseño muestral complejo, modelos de elección binaria y pruebas de sensibilidad territorial. El Logit ajustado presenta una asociación positiva (AME: %s puntos porcentuales), cuya significancia es sensible a la medición del turismo, la exclusión de Pichincha y el método de inferencia jackknife. Los resultados son asociativos y no identifican causalidad.',formatC(res$ame_principal_pp,format='f',digits=2,decimal.mark=',')),'',
+ '**Palabras clave:** turismo; empleo adecuado; Ecuador; diseño muestral; Logit.','')
 intro <- c('# Introducción','',
  'El turismo puede ampliar la demanda de servicios y empleo en los territorios. Sin embargo, más actividad no supone necesariamente mejores condiciones laborales. En Ecuador, las diferencias territoriales y la heterogeneidad de los mercados de trabajo motivan evaluar la relación entre oferta turística registrada y empleo adecuado.','',
  'La pregunta de investigación es: ¿qué asociación existe entre la intensidad provincial de la oferta turística registrada y la probabilidad de empleo adecuado de las personas ocupadas en Ecuador durante 2025?','',
@@ -124,14 +175,100 @@ metod <- c('# Metodología','',
 f <- function(x,d=2) formatC(x,format='f',digits=d,decimal.mark=',')
 num <- function(x) format(x,big.mark='.',decimal.mark=',',scientific=FALSE,trim=TRUE)
 pv <- function(x) ifelse(x<.0001,'< 0,0001',f(x,4))
-kt <- function(d) c(as.character(knitr::kable(d,format='pipe',row.names=FALSE)), '')
-cuadro <- function(t,d,nota='Fuente: cálculos propios con los resultados agregados de los scripts 07–12.') c('',paste0('**',t,'**'),'',kt(d),paste0('*',nota,'*'),'')
+# 27D: anchos relativos explicitos y etiquetas de presentacion (sin cambiar cifras).
+anchos_tabla <- list(c(20,20,20,40),c(36,20,22,22),c(21,31,16,14,18),c(33,16,16,19,16),c(52,23,25),c(15,15,13,12,14,10,21),c(27,15,14,13,11,20),c(25,14,13,12,13,23),c(40,15,15,15,15),c(45,20,17,18),c(40,27,33))
+texto_tabla <- list(integer(0),c(1),c(1,2),c(1),c(1),c(1,2),c(1),c(1),c(1),c(1),c(1))
+etiquetas_tabla <- c(
+  "calidad_empleo" = "Empleo adecuado",
+  "indice_turistico" = "Índice turístico",
+  "intensidad_turistica" = "Intensidad turística",
+  "edad" = "Edad",
+  "mujer" = "Mujer",
+  "urbano" = "Urbano",
+  "sexo" = "Sexo",
+  "area_residencia" = "Área de residencia",
+  "educacion_factor" = "Educación",
+  "grupo_edad" = "Grupo de edad",
+  "nivel_turistico" = "Nivel turístico",
+  "Centro de alfabetizacion" = "Centro de alfabetización",
+  "Educacion basica" = "Educación básica",
+  "Educacion media/bachillerato" = "Educación media/bachillerato",
+  "65 y mas" = "65 y más",
+  "(Intercept)" = "Constante",
+  "edad_cuadrado" = "Edad²",
+  "educacion_factorNinguno" = "Educación: ninguna",
+  "educacion_factorCentro de alfabetizacion" = "Educación: alfabetización",
+  "educacion_factorEducacion media/bachillerato" = "Educación: media/bachillerato",
+  "educacion_factorSuperior" = "Educación: superior",
+  "Coeficiente" = "Coef.",
+  "Empleo adecuado (%)" = "Adecuado (%)",
+  "Por 10.000 hab." = "Por 10.000 hab.",
+  "IC AME 95 %" = "IC 95 % AME",
+  "Razón de momios" = "OR",
+  "Poblacion 2025" = "Población 2025",
+  "RUC + codigo ratificado" = "RUC + código ratificado",
+  "Alojamiento por RUC + codigo" = "Alojamiento por RUC + código",
+  "Sin galapagos" = "Sin Galápagos",
+  "Sin pichincha" = "Sin Pichincha",
+  "Pearson sin Galapagos" = "Pearson sin Galápagos",
+  "Spearman sin Galapagos" = "Spearman sin Galápagos",
+  "Predicciones fuera de [0,1]" = "Pred. fuera de [0,1]",
+  "pichincha" = "Pichincha",
+  "azuay" = "Azuay",
+  "chimborazo" = "Chimborazo",
+  "manabi" = "Manabí",
+  "esmeraldas" = "Esmeraldas",
+  "orellana" = "Orellana",
+  "bolivar" = "Bolívar",
+  "carchi" = "Carchi",
+  "imbabura" = "Imbabura",
+  "loja" = "Loja",
+  "sucumbios" = "Sucumbíos",
+  "zamora chinchipe" = "Zamora Chinchipe",
+  "canar" = "Cañar",
+  "galapagos" = "Galápagos",
+  "cotopaxi" = "Cotopaxi",
+  "pastaza" = "Pastaza",
+  "morona santiago" = "Morona Santiago",
+  "tungurahua" = "Tungurahua",
+  "santo domingo de los tsachilas" = "Santo Domingo de los Tsáchilas",
+  "napo" = "Napo",
+  "el oro" = "El Oro",
+  "santa elena" = "Santa Elena",
+  "guayas" = "Guayas",
+  "los rios" = "Los Ríos")
+celda <- function(x) {
+  x <- as.character(x)
+  i <- match(x,names(etiquetas_tabla))
+  x[!is.na(i)] <- unname(etiquetas_tabla[i[!is.na(i)]])
+  gsub('< 0,0001',paste0('<','\u00a0','0,0001'),x,fixed=TRUE)
+}
+kt <- function(d,t) {
+  k <- as.integer(sub('^Tabla ([0-9]+)[.].*$','\\1',t))
+  w <- anchos_tabla[[k]]; txt <- texto_tabla[[k]]
+  stopifnot(ncol(d)==length(w),sum(w)==100)
+  linea <- function(x) paste0('| ',paste(celda(x),collapse=' | '),' |')
+  sep <- vapply(seq_along(w),function(i) {
+    guion <- strrep('-',w[i]-1L)
+    if(i %in% txt) paste0(':',guion) else paste0(guion,':')
+  },character(1))
+  filas <- vapply(seq_len(nrow(d)),function(i) linea(unlist(d[i,,drop=FALSE],use.names=FALSE)),character(1))
+  c(linea(names(d)),paste0('|',paste(sep,collapse='|'),'|'),filas,'')
+}
+cuadro <- function(t,d,nota='Fuente: cálculos propios con los resultados agregados de los scripts 07–12.') {
+  extra <- if(startsWith(t,'Tabla 9.')) c('OR = razón de momios; educación básica es la categoría de referencia.','') else character()
+  c('',paste0('**',t,'**'),'',extra,kt(d,t),paste0('*',nota,'*'),'')
+}
 figuras <- c('intensidad_turistica_provincial.png','empleo_provincial_ic95.png',
  'asociacion_turismo_empleo.png','empleo_intensidad_ic95.png','empleo_educacion.png',
  'efectos_marginales_10.png','robustez_modelos_11.png','influencia_provincial_11.png',
  'inferencia_modelo_principal.png','sensibilidad_pichincha_galapagos.png')
 stopifnot(all(file.exists(file.path('resultados/graficos/finales',figuras))))
-fig <- function(i,t) c('',paste0('![',t,'](../resultados/graficos/finales/',figuras[i],'){width=95%}'),'')
+numero_figura <- 0L
+fig <- function(i,t) {
+  numero_figura <<- numero_figura + 1L
+  c('',paste0('![Figura ',numero_figura,'. ',t,'](../resultados/graficos/finales/',figuras[i],'){width=100%}'),'')
+}
 modelo <- c(M1='Logit simple',M2='Logit ajustado',M3='Probit ajustado',M4='Lineal ajustado')
 metodos <- c(Taylor_ENEMDU='Taylor ENEMDU',HC1_provincia='HC1 provincial','CV3J provincial'='Jackknife provincial')
 principal <- rob[rob$escenario=='Principal: 24 provincias',]; stopifnot(nrow(principal)==1)
@@ -150,7 +287,7 @@ resultados <- c('# Resultados','',
  fig(3,'Asociación descriptiva provincial'),fig(4,'Empleo adecuado según nivel de intensidad turística'),
  '## Modelos econométricos','',
  sprintf('El Logit ajustado presenta un coeficiente de %s y un AME de %s puntos porcentuales (IC 95 %% HC1: %s a %s). La estimación describe una asociación condicional positiva, no un aumento causal de la probabilidad.',f(principal$coeficiente,4),f(principal$efecto_marginal_pp),f(principal$marginal_inferior_pp),f(principal$marginal_superior_pp)),
- cuadro('Tabla 6. Coeficiente turístico por modelo y método de inferencia',data.frame(Modelo=unname(modelo[mod$modelo]),Inferencia=unname(metodos[mod$inferencia]),Coeficiente=f(mod$coeficiente,4),EE=f(mod$error_estandar,4),p=pv(mod$p_valor),`AME (pp)`=f(mod$efecto_marginal_pp),`IC AME 95 %`=paste(f(mod$limite_inferior_pp),f(mod$limite_superior_pp),sep=' a '),check.names=FALSE),'Los coeficientes Logit, Probit y lineal tienen escalas distintas. Los AME se presentan en pp.'),
+ cuadro('Tabla 6. Coeficiente turístico por modelo y método de inferencia',data.frame(Modelo=unname(modelo[mod$modelo]),Inferencia=unname(metodos[mod$inferencia]),Coeficiente=f(mod$coeficiente,4),EE=f(mod$error_estandar,4),p=pv(mod$p_valor),`AME (pp)`=f(mod$efecto_marginal_pp),`IC AME 95 %`=paste(f(mod$limite_inferior_pp),f(mod$limite_superior_pp),sep=' a '),check.names=FALSE),'Los coeficientes Logit, Probit y lineal tienen escalas distintas. Coef. = coeficiente; EE = error estándar; AME = efecto marginal promedio; pp = puntos porcentuales; IC = intervalo de confianza.'),
  fig(6,'Efectos marginales promedio por especificación'),
  '## Robustez e influencia provincial','',
  cuadro('Tabla 7. Sensibilidad de la estimación turística',data.frame(Escenario=rob$escenario,N=num(rob$observaciones),Coeficiente=f(rob$coeficiente,4),p=pv(rob$p_valor),`AME (pp)`=f(rob$efecto_marginal_pp),`IC AME 95 %`=paste(f(rob$marginal_inferior_pp),f(rob$marginal_superior_pp),sep=' a '),check.names=FALSE),'Inferencia HC1 provincial. Cada indicador alternativo tiene su propia escala; los AME de submuestras se promedian sobre sus propios ocupados.'),
@@ -217,5 +354,5 @@ writeLines(c('# Integración Quarto',paste('Respaldo:',respaldo),
 cat('\nSCRIPT 14 COMPLETADO: CAPITULOS INTEGRADOS\n')
 cat('Respaldo:',respaldo,'\nReferencias citadas:',length(cb),'\n')
 print(data.frame(archivo=names(archivos),bytes=file.info(names(archivos))$size),row.names=FALSE)
-cat('RENDER PENDIENTE: ejecutar quarto render --to html y quarto render --to docx\n')
+cat('RENDER PENDIENTE: ejecutar quarto render\n')
 })

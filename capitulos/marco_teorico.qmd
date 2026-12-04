@@ -17,7 +17,7 @@ Los estudios territoriales también muestran diferencias de contexto. @burbano20
 
 En Eslovenia, @alpes_empleo examina relaciones temporales entre llegadas de turistas y empleo de alojamiento. El diseño de series temporales difiere del corte transversal provincial utilizado aquí.
 
-La perspectiva territorial de @suecia_regional desagrega los beneficios económicos del turismo por ocupación. @grecia_regional estudia los encadenamientos del turismo con el empleo regional y @elasticidades_turismo muestra que las elasticidades laborales varían entre países. El multiplicador de empleo femenino también difiere según el contexto nacional [@campos2019].
+La perspectiva territorial de @suecia_regional desagrega los beneficios económicos del turismo por ocupación. @grecia_regional estudia los encadenamientos del turismo con el empleo regional y @elasticidades_turismo documenta heterogeneidad de las elasticidades laborales entre países y una estimación de referencia positiva pero imprecisa. El multiplicador de empleo femenino también difiere según el contexto nacional [@campos2019].
 
 En conjunto, estos estudios permiten distinguir el volumen de empleo de las condiciones laborales. @pena2020 examina los ODS 5 y 8 en la Unión Europea y documenta diferencias entre empleo, igualdad y remuneración.
 
@@ -31,7 +31,7 @@ La literatura sectorial distingue condiciones salariales, estabilidad y oportuni
 
 La composición de las actividades también importa: @subsectores_ingresos examina diferencias de ingresos turísticos por llegada asociadas a la distribución del empleo sectorial. Estos ingresos no equivalen a los salarios de los trabajadores.
 
-La revisión sistemática de @wang2024 organiza el trabajo decente en turismo y hotelería en seis ámbitos, incluyendo derechos laborales, género, salud y calidad del empleo. @choy1995 ilustra que las remuneraciones y la satisfacción laboral no tienen por qué evolucionar de la misma manera. @alcivar2020 documenta carencias en prevención de riesgos laborales en Ecuador, una dimensión no observada en nuestra definición binaria.
+La revisión sistemática de @wang2024 organiza el trabajo decente en turismo y hotelería en seis ámbitos, incluyendo derechos laborales, género, salud y calidad del empleo. En los empleos turísticos de Hawái estudiados por @choy1995 coexistieron remuneraciones heterogéneas y elevada satisfacción laboral. @alcivar2020 documenta carencias en prevención de riesgos laborales en Ecuador con información de 2018, una dimensión no observada en nuestra definición binaria.
 
 En el sector hotelero estadounidense, @atraccion_hotel encuentra relaciones entre salarios, vacantes y rotación voluntaria en otras industrias. Esta evidencia se refiere a movilidad laboral, no a empleo adecuado, y su extrapolación a Ecuador requiere cautela.
 
@@ -49,7 +49,7 @@ Para Ecuador, @linthon2024 muestra que las probabilidades de distintas condicion
 
 El análisis de @quintero2025 identifica un deterioro de la calidad del empleo tras la pandemia con especial incidencia en jóvenes y trabajadores de menor escolaridad. @vera2026 estudia cambios en la composición de la población con empleo adecuado en Ecuador. Estos antecedentes justifican considerar la heterogeneidad individual sin asumir que las características observadas causan las diferencias de empleo.
 
-La evidencia sobre hotelería española indica que las desigualdades salariales se relacionan con la composición ocupacional y otras características [@brecha_espana; @genero_salarios2023; @oliver_sard]. @brecha_distribucion muestra que estas diferencias varían entre actividades y niveles salariales. @bakas2018 y @mooney2020 aportan perspectivas críticas sobre las normas de género en el turismo.
+La evidencia sobre hotelería española indica que las desigualdades salariales se relacionan con la composición ocupacional y otras características [@brecha_espana; @oliver_sard]. Por separado, @genero_salarios2023 examina mediante PLS-SEM la relación de los salarios con el capital humano, las condiciones laborales y el mercado, y reporta diferencias reducidas por género. @brecha_distribucion muestra que estas diferencias varían entre actividades y niveles salariales. @bakas2018 y @mooney2020 aportan perspectivas críticas sobre las normas de género en el turismo; el segundo trabajo cuestiona los enfoques que reproducen estereotipos, sin estimar una magnitud econométrica para Ecuador.
 
 En América Latina, @cuenca_alojamiento identifica barreras de género en hoteles de Cuenca; @peru_genero examina la autonomía económica y las normas familiares en Pisac, y @brasil_genero documenta segregación ocupacional en Brasil. @mendez2026 y @nassani2019 aportan evidencia internacional sobre participación femenina, condiciones contractuales y empoderamiento. Ninguno de estos resultados equivale a nuestro indicador individual de empleo adecuado.
 
@@ -63,5 +63,5 @@ Se plantea evaluar una asociación, no identificar un efecto causal. La medició
 
 
 
-La revisión de literatura comprende 50 artículos temáticos contrastados mediante resúmenes o secciones disponibles. No constituye una revisión sistemática ni acredita la lectura integral de todos los textos. La matriz documental permite identificar la fuente, el alcance y las limitaciones de cada contraste.
+La revisión de literatura comprende 50 artículos temáticos. El contraste documental al 3 de diciembre de 2026 registra 8 artículos con secciones o extractos sustantivos y 42 con resúmenes o extractos parciales. Ninguna lectura integral está certificada. No constituye una revisión sistemática. Las matrices de contraste 28C y 28D documentan las fuentes, el alcance y las limitaciones de la evidencia consultada.
 
