@@ -1,0 +1,8 @@
+"control","correcto"
+"7630 grados de libertad",TRUE
+"Estimacion puntual conservada",TRUE
+"Error estandar conservado",TRUE
+"Intervalo normal reproduce confint",TRUE
+"Intervalo normal reproduce auditoria 37B",TRUE
+"Intervalo t reproduce referencia historica",TRUE
+"Archivos protegidos intactos",TRUE

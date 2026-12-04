@@ -17,11 +17,18 @@ coef <- tab('T06_coeficientes_completos.csv'); mod <- tab('T07_modelos_turismo.c
 rob <- tab('T08_robustez.csv'); loo <- tab('T09_influencia_provincial.csv')
 inf <- tab('T10_inferencia_modelo_principal.csv'); cr2 <- tab('T11_estado_CR2.csv')
 diag <- tab('T12_diagnosticos.csv')
+# 40B: resultados CR2 linealizado integrados mediante script 40.
+cr2_nombre <- 'CR2 linealizado - Satterthwaite'
+stopifnot(nrow(inf)==4L, sum(inf$inferencia==cr2_nombre)==1L,
+          nrow(cr2)==1L, identical(cr2$estado,'Calculado (linealizado)'),
+          is.finite(cr2$p_valor), is.na(cr2$efecto_marginal_pp))
+cr2_fila <- inf[inf$inferencia==cr2_nombre,,drop=FALSE]
+stopifnot(abs(cr2_fila$p_valor-cr2$p_valor)<1e-10)
 mat <- read.csv('documentacion/matriz_revision_13g.csv',stringsAsFactors=FALSE,
                 fileEncoding='UTF-8',na.strings='')
 ev <- read.csv('documentacion/evidencia_13g.csv',stringsAsFactors=FALSE,fileEncoding='UTF-8')
 stopifnot(nrow(res)==1,nrow(nac)==1,nrow(prov)==24,nrow(mod)==8,nrow(rob)==10,
-          nrow(loo)==24,nrow(inf)==3,nrow(mat)==60,nrow(ev)==50,
+          nrow(loo)==24,nrow(inf)==4,nrow(mat)==60,nrow(ev)==50,
           !anyDuplicated(mat$clave),!anyDuplicated(ev$clave),
           setequal(ev$clave,mat$clave[mat$tipo=='article' & mat$eje!='Metodologia']),
           sum(prov$observaciones)==res$observaciones,res$observaciones==161906,
@@ -119,6 +126,19 @@ disc <- reemplazar_28e(disc,
 disc <- reemplazar_28e(disc,
   "En el Logit ajustado, una unidad adicional del índice turístico se asocia con una derivada promedio de 5,31 puntos porcentuales en la probabilidad de empleo adecuado.",
   "En el Logit ajustado, el efecto marginal promedio es de 5,31 puntos porcentuales por unidad del índice turístico estandarizado. Esta derivada local ponderada no equivale a un cambio discreto exacto ni identifica un efecto causal.")
+# 40B: actualizar el borrador 13G solo despues de aplicar las correcciones 28E.
+disc <- reemplazar_28e(disc,
+  'La inferencia jackknife provincial arroja un valor p de 0,169834 para el coeficiente del modelo principal. No se rechaza la hipótesis nula al 5 % con este método. La incertidumbre debe interpretarse considerando que el indicador turístico solo varía entre 24 provincias y que Pichincha tiene influencia elevada.',
+  sprintf('La inferencia CR2 linealizada arroja un valor p de %s (gl de Satterthwaite: %s), frente a %s con jackknife provincial, para el coeficiente del modelo principal. No se rechaza la hipótesis nula al 5 %% con estos métodos. El indicador turístico solo varía entre 24 provincias y Pichincha tiene influencia elevada; su apalancamiento máximo es 0,7034. Los grados de libertad CR2 reflejan la información efectiva para el contraste bajo la varianza de trabajo adoptada, no el número de provincias.',formatC(cr2$p_valor,format='f',digits=6,decimal.mark=','),formatC(cr2$gl,format='f',digits=3,decimal.mark=','),formatC(res$p_jackknife,format='f',digits=6,decimal.mark=',')))
+disc <- reemplazar_28e(disc,
+  'La prueba CR2 permanece registrada como Pendiente. No se dispone de un resultado CR2 que permita sustentar inferencias adicionales.',
+  'El contraste CR2 linealizado refuerza la cautela: el intervalo del coeficiente incluye cero. Ello no prueba ausencia de asociación. La corrección corresponde al coeficiente y no al AME; no sustituye la inferencia de la encuesta ni equivale al CR2 directo del GLM.')
+disc <- reemplazar_28e(disc,
+  'Los intervalos Taylor, HC1 provincial y jackknife se reportan por separado.',
+  'Los intervalos Taylor, HC1 provincial, CR2 linealizado y jackknife se reportan por separado.')
+disc <- reemplazar_28e(disc,
+  'la incertidumbre del jackknife y la influencia de Pichincha.',
+  'la incertidumbre de CR2 linealizado y jackknife y la influencia de Pichincha.')
 # Usar el anio del numero definitivo (64, 2026/1); la ficha temprana cita 2024.
 i28e <- which(trimws(bib) == "@article{carriel_informalidad,")
 stopifnot(length(i28e) == 1L)
@@ -131,7 +151,7 @@ index <- c('# Presentación {-}','',
  'Investigación sobre la asociación entre intensidad de oferta turística registrada y empleo adecuado en Ecuador, con datos laborales de 2025.','',
  'Versión integrada para revisión académica. El análisis es asociativo y el contraste de literatura es parcial. Las limitaciones y los pendientes documentales se mantienen explícitos.','',
  '## Resumen','',
- sprintf('Este estudio analiza la asociación entre la intensidad provincial de la oferta turística registrada y el empleo adecuado de las personas ocupadas en Ecuador. Utiliza la ENEMDU anual 2025, el catastro turístico y proyecciones poblacionales de las 24 provincias. La estrategia combina diseño muestral complejo, modelos de elección binaria y pruebas de sensibilidad territorial. El Logit ajustado presenta una asociación positiva (AME: %s puntos porcentuales), cuya significancia es sensible a la medición del turismo, la exclusión de Pichincha y el método de inferencia jackknife. Los resultados son asociativos y no identifican causalidad.',formatC(res$ame_principal_pp,format='f',digits=2,decimal.mark=',')),'',
+ sprintf('Este estudio analiza la asociación entre la intensidad provincial de la oferta turística registrada y el empleo adecuado de las personas ocupadas en Ecuador. Utiliza la ENEMDU anual 2025, el catastro turístico y proyecciones poblacionales de las 24 provincias. La estrategia combina diseño muestral complejo, modelos de elección binaria y pruebas de sensibilidad territorial. El Logit ajustado presenta una asociación positiva (AME: %s puntos porcentuales), cuya significancia es sensible a la medición del turismo y a la exclusión de Pichincha. Taylor y HC1 provincial rechazan la hipótesis nula al 5 %%; CR2 linealizado y jackknife provincial no lo hacen. Los resultados son asociativos y no identifican causalidad.',formatC(res$ame_principal_pp,format='f',digits=2,decimal.mark=',')),'',
  '**Palabras clave:** turismo; empleo adecuado; Ecuador; diseño muestral; Logit.','')
 intro <- c('# Introducción','',
  'El turismo puede ampliar la demanda de servicios y empleo en los territorios. Sin embargo, más actividad no supone necesariamente mejores condiciones laborales. En Ecuador, las diferencias territoriales y la heterogeneidad de los mercados de trabajo motivan evaluar la relación entre oferta turística registrada y empleo adecuado.','',
@@ -149,16 +169,19 @@ metod <- c('# Metodología','',
  'Estudio cuantitativo, observacional y transversal. La unidad de análisis laboral corresponde a registros de personas ocupadas de 15 años o más de la ENEMDU anual 2025; la variable explicativa turística es provincial. Se conserva el dominio de ocupados (161.906 registros), incluidos 450 ocupados no clasificados, y se evalúa su exclusión como sensibilidad.','',
  '## Fuentes y reconstrucción','',
  'Se reconstruyó la base a partir de los microdatos de la ENEMDU anual 2025 [@inec_enemdu] y del archivo del catastro turístico identificado como primera quincena de febrero de 2025 [@mintur_catastro]. Se homologaron las claves provinciales y se verificó la cobertura de las 24 provincias. El catastro contiene 30.051 registros, de los cuales 29.328 figuran como ratificados y 29.318 corresponden a números de registro ratificados distintos. Un número de registro no equivale necesariamente a un establecimiento físico activo.','',
- 'La población provincial se obtuvo de las proyecciones del INEC [@inec_poblacion] mediante pobecu 0.3.1. Se usa 2024 como denominador principal y 2025 como sensibilidad. La fecha de corte efectiva del catastro y la concordancia completa con el archivo oficial de proyecciones permanecen pendientes de verificación documental.','',
+ 'Los scripts 05, 06 y 07 reconstruyen los registros laborales, integran las fuentes mediante clave provincial y calculan el indicador. La auditoría 35B verificó cuatro uniones, la conservación de doce variables individuales y los identificadores de los registros reconstruidos, sin multiplicación de filas. Los 161.906 ocupados comprenden 70.722 registros con empleo adecuado y 91.184 en las demás categorías, sin errores de codificación detectados. La base provisional sin identificadores solo pudo contrastarse de forma agregada.','',
+ 'La población provincial se obtuvo de las proyecciones del INEC [@inec_poblacion] mediante pobecu 0.3.1. Se usa 2024 como denominador principal y 2025 como sensibilidad. La auditoría 34B verificó las 48 cifras provinciales de 2024 y 2025 frente al archivo oficial Tabulados_Estimacion_Proyeccion_v2.xlsx (revisión 2024, hojas 2.1 y 2.2); no se detectaron diferencias. La fecha efectiva de extracción del catastro permanece pendiente.','',
  'Las entradas internacionales por turismo del registro ESI 2025 [@inec_esi] se conservaron para auditoría complementaria. La provincia de la jefatura migratoria no identifica el destino turístico; además, solo 13 provincias registraron entradas bajo los filtros aplicados. Las 11 restantes se mantienen como no observadas, no se imputan como cero. ESI no integra el indicador principal.','',
  '## Variables','',
  'La variable dependiente toma valor 1 si la condición de actividad es empleo adecuado/pleno (condact = 1) y 0 para las demás categorías de ocupación (condact = 2 a 6). Es una aproximación a la calidad del empleo, no un índice multidimensional ni una medida exclusiva de trabajadores turísticos.','',
  'Para la provincia $p$, el indicador se construye como:','',
  '$$T_p = 10000\\frac{R_p}{P_{p,2024}},\\qquad Z_p=\\frac{\\ln(T_p)-\\overline{\\ln(T)}}{s_{\\ln(T)}}$$','',
  'donde $R_p$ es el número de registros ratificados distintos y $P_{p,2024}$ es la población proyectada. La media y desviación estándar se calculan dando igual peso a cada una de las 24 provincias. No mide crecimiento temporal, gasto ni llegadas de turistas.','',
+ 'La normalización por población facilita la comparación entre provincias de diferente tamaño; el logaritmo atenúa la asimetría y la estandarización facilita la interpretación. El denominador de 2024 precede al año laboral 2025, pero no garantiza exogeneidad. Se evaluaron alternativas por población, identificador, estado del registro, alojamiento y oferta absoluta. El alojamiento ratificado comprende 5.158 filas y 5.145 combinaciones distintas de RUC y código de establecimiento; ambas definiciones se contrastaron por separado en 36C.','',
  'Los controles son edad, edad al cuadrado, sexo femenino, residencia urbana y nivel educativo categórico (educación básica como referencia).','',
  '## Diseño muestral','',
  'Se construye el diseño de encuesta con UPM, estrato y factor de expansión fexp en la base completa (334.786 registros), y se obtiene el dominio de ocupados mediante subsetting del diseño. El diseño tiene 150 estratos, 7.780 UPM y 7.630 grados de libertad. No se aplica una división arbitraria de los pesos ni una corrección por población finita no documentada.','',
+ 'La auditoría 37 verificó los identificadores y ponderaciones, la ausencia de estratos con una sola UPM y la concordancia con el diseño guardado. Para la proporción nacional se conserva el intervalo t con los grados de libertad del diseño. Los 7.630 grados de libertad muestrales no equivalen a los grados de libertad de la inferencia agrupada por provincia.','',
  '## Especificación econométrica','',
  'El Logit ajustado (M2) es la especificación principal:','',
  '$$\\Pr(Y_{ip}=1\\mid Z_p,X_i)=\\Lambda(\\alpha+\\beta Z_p+\\gamma^\\top X_i),\\qquad \\Lambda(t)=\\frac{1}{1+e^{-t}}$$','',
@@ -168,7 +191,8 @@ metod <- c('# Metodología','',
  'Se expresa en puntos porcentuales por unidad del índice estandarizado; no representa un cambio discreto exacto ni un efecto causal. Los intervalos de los AME se calculan mediante el método delta, condicional a los pesos y covariables observados.','',
  '## Inferencia y robustez','',
  'Se reportan por separado la varianza Taylor del diseño ENEMDU y la varianza HC1 agrupada por provincia con referencia t de 23 grados de libertad. La segunda considera la variación territorial de la exposición, pero no incorpora simultáneamente el diseño complejo. La literatura sobre inferencia agrupada motiva prestar atención al número de grupos y su influencia [@mackinnon_guia; @mackinnon_logit].','',
- 'Se estiman seis indicadores alternativos, la exclusión de los ocupados no clasificados y 24 modelos que omiten una provincia a la vez, conservando la escala original del índice. Para el coeficiente principal se calcula la varianza jackknife provincial centrada en la media de los coeficientes de exclusión, con referencia t aproximada de 23 grados de libertad. No se estima AME jackknife. CR2 no se calculó por el límite de memoria.','',
+ 'Se estiman seis indicadores alternativos, la exclusión de los ocupados no clasificados y 24 modelos que omiten una provincia a la vez, conservando la escala original del índice. Para el coeficiente principal se calcula la varianza jackknife provincial centrada en la media de los coeficientes de exclusión, con referencia t aproximada de 23 grados de libertad. No se estima AME jackknife.','',
+ 'Como comprobación complementaria, se calcula CR2 con grados de libertad de Satterthwaite sobre la representación linealizada de trabajo del Logit ponderado. Si $X$ es la matriz de regresores, $w_i$ los pesos normalizados y $v_i$ la varianza binomial ajustada, se transforma cada fila de $X$ por $\\sqrt{w_i v_i}$ y cada residuo de respuesta por $\\sqrt{w_i/v_i}$. Se adopta una varianza de trabajo identidad en esta escala transformada. La formulación de dimensión reducida fue contrastada con matrices completas y con clubSandwich 0.7.0 aplicado al modelo lineal de trabajo en datos simulados. No reproduce exactamente CR2 aplicado directamente al GLM ni incorpora simultáneamente el diseño complejo. Se calcula para el coeficiente turístico, no para el AME.','',
  '## Limitaciones','',
  'La asociación puede estar influida por estructura productiva, ingreso territorial, urbanización y otras características provinciales omitidas. El diseño transversal no identifica dirección causal ni cambios en el tiempo. No se presenta la estrategia como prerregistrada.','')
 # 3. Generar tablas Markdown a partir de CSV, sin copiar cifras manualmente.
@@ -176,7 +200,7 @@ f <- function(x,d=2) formatC(x,format='f',digits=d,decimal.mark=',')
 num <- function(x) format(x,big.mark='.',decimal.mark=',',scientific=FALSE,trim=TRUE)
 pv <- function(x) ifelse(x<.0001,'< 0,0001',f(x,4))
 # 27D: anchos relativos explicitos y etiquetas de presentacion (sin cambiar cifras).
-anchos_tabla <- list(c(20,20,20,40),c(36,20,22,22),c(21,31,16,14,18),c(33,16,16,19,16),c(52,23,25),c(15,15,13,12,14,10,21),c(27,15,14,13,11,20),c(25,14,13,12,13,23),c(40,15,15,15,15),c(45,20,17,18),c(40,27,33))
+anchos_tabla <- list(c(20,20,20,40),c(36,20,22,22),c(20,28,15,19,18),c(33,16,16,19,16),c(52,23,25),c(15,15,13,12,14,10,21),c(27,15,14,13,11,20),c(25,14,13,12,13,23),c(40,15,15,15,15),c(45,20,17,18),c(40,27,33))
 texto_tabla <- list(integer(0),c(1),c(1,2),c(1),c(1),c(1,2),c(1),c(1),c(1),c(1),c(1))
 etiquetas_tabla <- c(
   "calidad_empleo" = "Empleo adecuado",
@@ -270,7 +294,7 @@ fig <- function(i,t) {
   c('',paste0('![Figura ',numero_figura,'. ',t,'](../resultados/graficos/finales/',figuras[i],'){width=100%}'),'')
 }
 modelo <- c(M1='Logit simple',M2='Logit ajustado',M3='Probit ajustado',M4='Lineal ajustado')
-metodos <- c(Taylor_ENEMDU='Taylor ENEMDU',HC1_provincia='HC1 provincial','CV3J provincial'='Jackknife provincial')
+metodos <- c(Taylor_ENEMDU='Taylor ENEMDU',HC1_provincia='HC1 provincial','CV3J provincial'='Jackknife provincial','CR2 linealizado - Satterthwaite'='CR2 linealizado')
 principal <- rob[rob$escenario=='Principal: 24 provincias',]; stopifnot(nrow(principal)==1)
 resultados <- c('# Resultados','',
  '## Empleo adecuado y características individuales','',
@@ -292,21 +316,51 @@ resultados <- c('# Resultados','',
  '## Robustez e influencia provincial','',
  cuadro('Tabla 7. Sensibilidad de la estimación turística',data.frame(Escenario=rob$escenario,N=num(rob$observaciones),Coeficiente=f(rob$coeficiente,4),p=pv(rob$p_valor),`AME (pp)`=f(rob$efecto_marginal_pp),`IC AME 95 %`=paste(f(rob$marginal_inferior_pp),f(rob$marginal_superior_pp),sep=' a '),check.names=FALSE),'Inferencia HC1 provincial. Cada indicador alternativo tiene su propia escala; los AME de submuestras se promedian sobre sus propios ocupados.'),
  fig(7,'Robustez del modelo Logit ajustado'),fig(8,'Influencia de cada provincia'),fig(10,'Sensibilidad a Pichincha y Galápagos'),
- cuadro('Tabla 8. Inferencia del coeficiente principal',data.frame(Método=unname(metodos[inf$inferencia]),Coeficiente=f(inf$coeficiente,4),EE=f(inf$error_estandar,4),gl=inf$gl,p=pv(inf$p_valor),`IC 95 %`=paste(f(inf$limite_inferior,4),f(inf$limite_superior,4),sep=' a '),check.names=FALSE)),
+ cuadro('Tabla 8. Inferencia del coeficiente principal',data.frame(Método=unname(metodos[inf$inferencia]),Coeficiente=f(inf$coeficiente,4),EE=f(inf$error_estandar,4),gl=ifelse(inf$inferencia==cr2_nombre,f(inf$gl,3),formatC(inf$gl,format="f",digits=0)),p=pv(inf$p_valor),`IC 95 %`=paste(f(inf$limite_inferior,4),f(inf$limite_superior,4),sep=' a '),check.names=FALSE),'Fuente: scripts 07–12 y auditorías 38B-2 a 39. CR2 linealizado usa grados de libertad de Satterthwaite y corresponde solo al coeficiente. Los métodos se reportan por separado.'),
  fig(9,'Comparación de métodos de inferencia'),
- sprintf('El jackknife arroja p = %s. Al excluir Pichincha, el AME disminuye a %s pp y el valor p del coeficiente es %s. Los 24 modelos de exclusión conservan el signo positivo, pero el resultado no es significativo bajo todos los métodos ni todas las mediciones.',pv(res$p_jackknife),f(res$ame_sin_pichincha_pp),pv(res$p_sin_pichincha)), '',
- paste0('Estado CR2: ',cr2$estado,'. ',cr2$detalle), '',
+ sprintf('CR2 linealizado arroja p = %s y el jackknife p = %s. Al excluir Pichincha, el AME disminuye a %s pp y el valor p del coeficiente es %s. Los 24 modelos de exclusión conservan el signo positivo, pero el resultado no es significativo bajo todos los métodos ni todas las mediciones.',pv(cr2$p_valor),pv(res$p_jackknife),f(res$ame_sin_pichincha_pp),pv(res$p_sin_pichincha)), '',
+ sprintf('CR2 linealizado: EE = %s; gl = %s; IC 95 %% del coeficiente = [%s; %s]. No se rechaza la hipótesis nula al 5 %% con CR2 ni jackknife. El valor p de CR2 no corresponde al AME.',f(cr2$error_estandar,6),f(cr2$gl,3),f(cr2$limite_inferior,4),f(cr2$limite_superior,4)), '',
  '## Información complementaria','',
  cuadro('Tabla 9. Coeficientes completos del Logit ajustado (HC1)',local({z<-coef[coef$modelo=='M2' & coef$inferencia=='HC1_provincia',];data.frame(Término=z$termino,Coeficiente=f(z$coeficiente,4),EE=f(z$error_estandar,4),p=pv(z$p_valor),`Razón de momios`=f(z$odds_ratio,4),check.names=FALSE)})),
  cuadro('Tabla 10. Exclusiones provinciales',data.frame(Provincia=loo$provincia_excluida,Coeficiente=f(loo$coeficiente,4),p=pv(loo$p_valor),`AME (pp)`=f(loo$efecto_marginal_pp),check.names=FALSE)),
  cuadro('Tabla 11. Diagnósticos de ajuste',data.frame(Modelo=unname(modelo[diag$modelo]),`Brier ponderado`=f(diag$brier_ponderado,4),`Predicciones fuera de [0,1]`=num(diag$predicciones_fuera_01),check.names=FALSE),'Diagnósticos dentro de la muestra; no son evidencia de desempeño predictivo externo.'))
 concl <- c('# Conclusiones y recomendaciones','',
- sprintf('La intensidad de oferta turística registrada presenta una asociación positiva con el empleo adecuado en el Logit ajustado (AME: %s pp). No obstante, la significancia no se mantiene con el jackknife provincial, al excluir Pichincha ni al utilizar exclusivamente el alojamiento como medida alternativa. La evidencia no permite establecer una relación causal.',f(res$ame_principal_pp)),'',
+ sprintf('La intensidad de oferta turística registrada presenta una asociación positiva con el empleo adecuado en el Logit ajustado (AME: %s pp). No obstante, la significancia al 5 %% no se mantiene con CR2 linealizado ni con jackknife provincial para el coeficiente, ni en las sensibilidades HC1 al excluir Pichincha o utilizar exclusivamente el alojamiento. La evidencia no permite establecer una relación causal.',f(res$ame_principal_pp)),'',
  'La oferta turística es territorial y sectorialmente heterogénea. La comparación de resultados requiere reconocer que el empleo adecuado es una aproximación parcial a la calidad laboral y que la muestra se refiere a los ocupados de todas las actividades económicas.','',
  'Se recomienda complementar la promoción turística con políticas de calidad laboral y evaluación diferenciada por territorio. Futuras investigaciones podrían incorporar indicadores de demanda por destino, información longitudinal, estructura productiva provincial y medidas más amplias de condiciones de trabajo.','',
- 'Persisten tareas de verificación: fecha de corte del catastro, concordancia documental de las proyecciones, lectura integral de los artículos y revisión de sus afirmaciones. CR2 no fue calculado; esta limitación se reporta sin imputar resultados.','')
+ 'La concordancia poblacional oficial quedó verificada. Persisten la fecha efectiva de extracción del catastro, la lectura integral de los artículos, la verificación de permisos de redistribución y la reproducción en otro equipo. CR2 linealizado se obtuvo para el coeficiente; no se dispone de CR2 directo equivalente del GLM ni de CR2 o jackknife para el AME.','')
 refs <- c('# Referencias {-}','','::: {#refs}',':::','')
 # 4. Verificar claves y preparar configuracion de libro.
+
+# 40E4A: correcciones editoriales
+pares_marco_40e4 <- c(`@quintana2024 analiza` = "@quintana2024 analizan", `@gordillo2023 aborda` = "@gordillo2023 abordan", 
+`@ribeiro2024 vincula` = "@ribeiro2024 vinculan", `@reinoso2025 contextualiza` = "@reinoso2025 contextualizan", 
+`@lopez2024 describe` = "@lopez2024 describen", `@roque2026 relaciona indicadores turísticos con el PIB real y reconoce` = "@roque2026 relacionan indicadores turísticos con el PIB real y reconocen", 
+`@burbano2021 examina` = "@burbano2021 examinan", `@aucancela2025 estudia` = "@aucancela2025 estudian", 
+`@castro2024 describe` = "@castro2024 describen", `@alpes_empleo examina` = "@alpes_empleo examinan", 
+`@grecia_regional estudia` = "@grecia_regional estudian", `@pena2020 examina los ODS 5 y 8 en la Unión Europea y documenta` = "@pena2020 examinan los ODS 5 y 8 en la Unión Europea y documentan", 
+`@rimini_temporales estudia` = "@rimini_temporales estudian", 
+`@subsectores_ingresos examina` = "@subsectores_ingresos examinan", 
+`@alcivar2020 documenta` = "@alcivar2020 documentan", `@atraccion_hotel encuentra` = "@atraccion_hotel encuentran", 
+`@calidad_desempaquetada distingue` = "@calidad_desempaquetada distinguen", 
+`@cruceros_calidad reporta` = "@cruceros_calidad reportan", `@carriel_informalidad reporta` = "@carriel_informalidad reportan", 
+`@hernandez_genero estudia indicadores agregados de igualdad de género en Sudamérica y encuentra` = "@hernandez_genero estudian indicadores agregados de igualdad de género en Sudamérica y encuentran", 
+`@linthon2024 muestra` = "@linthon2024 muestran", `@casado2016 relaciona` = "@casado2016 relacionan", 
+`@genero_indice identifica` = "@genero_indice identifican", `@sudamerica_mujeres analiza` = "@sudamerica_mujeres analizan", 
+`@vera2026 estudia` = "@vera2026 estudian", `@genero_salarios2023 examina mediante PLS-SEM la relación de los salarios con el capital humano, las condiciones laborales y el mercado, y reporta` = "@genero_salarios2023 examinan mediante PLS-SEM la relación de los salarios con el capital humano, las condiciones laborales y el mercado, y reportan", 
+`@brecha_distribucion muestra` = "@brecha_distribucion muestran", 
+`@cuenca_alojamiento identifica` = "@cuenca_alojamiento identifican", 
+`@brasil_genero documenta` = "@brasil_genero documentan", `@bulchand_calidad resulta especialmente próximo por su análisis regional de calidad laboral, aunque utiliza` = "@bulchand_calidad resultan especialmente próximos por su análisis regional de calidad laboral, aunque utilizan"
+)
+pares_disc_40e4 <- c(`@burbano2021 documenta` = "@burbano2021 documentan")
+for(i in seq_along(pares_marco_40e4)) {
+  marco <- reemplazar_28e(marco, names(pares_marco_40e4)[i], unname(pares_marco_40e4[i]))
+}
+for(i in seq_along(pares_disc_40e4)) {
+  disc <- reemplazar_28e(disc, names(pares_disc_40e4)[i], unname(pares_disc_40e4[i]))
+}
+bib <- reemplazar_28e(bib, 'k- -prototypess', 'k-prototypes')
+
 archivos <- list(index.qmd=index,'capitulos/introduccion.qmd'=intro,
  'capitulos/marco_teorico.qmd'=marco,'capitulos/metodologia.qmd'=metod,
  'capitulos/resultados.qmd'=resultados,'capitulos/discusion.qmd'=disc,
@@ -349,7 +403,7 @@ writeLines(c('# Integración Quarto',paste('Respaldo:',respaldo),
  'Los otros candidatos se conservan en la matriz 13G. El documento es una versión de revisión, no una verificación integral.',
  'Los resultados se generan a partir de CSV; repetir script 14 si se actualizan las tablas o borradores.',
  'Se configura HTML y DOCX. El PDF original queda respaldado y no se renderiza en esta etapa.',
- 'Pendiente: render, auditoría de fuentes, revisión integral de artículos y reproducibilidad.'),
+ 'Se incorporan las auditorías 34B–39 y la tabla de cuatro métodos de inferencia mediante el script 40. Pendiente: nuevo render, revisión visual, fecha efectiva del catastro, lectura integral, permisos de datos y reproducción ampliada.'),
  'documentacion/integracion_quarto_14.md',useBytes=TRUE)
 cat('\nSCRIPT 14 COMPLETADO: CAPITULOS INTEGRADOS\n')
 cat('Respaldo:',respaldo,'\nReferencias citadas:',length(cb),'\n')

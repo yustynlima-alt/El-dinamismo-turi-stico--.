@@ -1,0 +1,4 @@
+"indicador","calculado","referencia","fuente_referencia","decimales","diferencia_pp","coincide"
+"Empleo adecuado sobre PEA",37.1294554358288,37.1,"INEC anual 2025",1,0.0294554358288082,TRUE
+"Empleo adecuado sobre ocupados",38.504514586015,38.5,"Investigacion propia",2,0.00451458601504839,TRUE
+"Desempleo sobre PEA",3.57116344659923,3.6,"INEC anual 2025",1,-0.0288365534007751,TRUE

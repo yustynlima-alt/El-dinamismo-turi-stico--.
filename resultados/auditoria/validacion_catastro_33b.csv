@@ -1,0 +1,10 @@
+"indicador","observado","esperado","coincide"
+"Registros originales",30051,30051,TRUE
+"Ratificados",29328,29328,TRUE
+"Pendientes",723,723,TRUE
+"Numeros de registro distintos",30041,30041,TRUE
+"Registros ratificados distintos",29318,29318,TRUE
+"Registros alojamiento",5284,5284,TRUE
+"Alojamiento ratificado",5158,5158,TRUE
+"Alojamiento ratificado distinto",5158,NA,NA
+"Provincias",24,24,TRUE

@@ -8,7 +8,7 @@ Versión integrada para revisión académica. El análisis es asociativo y el co
 
 ## Resumen
 
-Este estudio analiza la asociación entre la intensidad provincial de la oferta turística registrada y el empleo adecuado de las personas ocupadas en Ecuador. Utiliza la ENEMDU anual 2025, el catastro turístico y proyecciones poblacionales de las 24 provincias. La estrategia combina diseño muestral complejo, modelos de elección binaria y pruebas de sensibilidad territorial. El Logit ajustado presenta una asociación positiva (AME: 5,31 puntos porcentuales), cuya significancia es sensible a la medición del turismo, la exclusión de Pichincha y el método de inferencia jackknife. Los resultados son asociativos y no identifican causalidad.
+Este estudio analiza la asociación entre la intensidad provincial de la oferta turística registrada y el empleo adecuado de las personas ocupadas en Ecuador. Utiliza la ENEMDU anual 2025, el catastro turístico y proyecciones poblacionales de las 24 provincias. La estrategia combina diseño muestral complejo, modelos de elección binaria y pruebas de sensibilidad territorial. El Logit ajustado presenta una asociación positiva (AME: 5,31 puntos porcentuales), cuya significancia es sensible a la medición del turismo y a la exclusión de Pichincha. Taylor y HC1 provincial rechazan la hipótesis nula al 5 %; CR2 linealizado y jackknife provincial no lo hacen. Los resultados son asociativos y no identifican causalidad.
 
 **Palabras clave:** turismo; empleo adecuado; Ecuador; diseño muestral; Logit.
 

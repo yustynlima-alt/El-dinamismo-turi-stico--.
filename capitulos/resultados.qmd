@@ -30,7 +30,7 @@ De los 161.906 registros de ocupados, la proporción ponderada de empleo adecuad
 **Tabla 3. Empleo adecuado por características**
 
 | Variable | Categoría | N | Adecuado (%) | IC 95 % |
-|:--------------------|:------------------------------|---------------:|-------------:|-----------------:|
+|:-------------------|:---------------------------|--------------:|------------------:|-----------------:|
 | Sexo | Hombre | 90.355 | 43,67 | 41,97 a 45,36 |
 | Sexo | Mujer | 71.551 | 31,39 | 30,15 a 32,62 |
 | Área de residencia | Rural | 47.030 | 22,36 | 20,59 a 24,13 |
@@ -173,15 +173,16 @@ El Logit ajustado presenta un coeficiente de 0,2850 y un AME de 5,31 puntos porc
 | Taylor ENEMDU | 0,2850 | 0,0332 | 7621 | < 0,0001 | 0,2199 a 0,3502 |
 | HC1 provincial | 0,2850 | 0,0812 | 23 | 0,0019 | 0,1170 a 0,4531 |
 | Jackknife provincial | 0,2850 | 0,2011 | 23 | 0,1698 | -0,1310 a 0,7011 |
+| CR2 linealizado | 0,2850 | 0,1225 | 3,125 | 0,0989 | -0,0961 a 0,6661 |
 
-*Fuente: cálculos propios con los resultados agregados de los scripts 07–12.*
+*Fuente: scripts 07–12 y auditorías 38B-2 a 39. CR2 linealizado usa grados de libertad de Satterthwaite y corresponde solo al coeficiente. Los métodos se reportan por separado.*
 
 
 ![Figura 10. Comparación de métodos de inferencia](../resultados/graficos/finales/inferencia_modelo_principal.png){width=100%}
 
-El jackknife arroja p = 0,1698. Al excluir Pichincha, el AME disminuye a 1,55 pp y el valor p del coeficiente es 0,5397. Los 24 modelos de exclusión conservan el signo positivo, pero el resultado no es significativo bajo todos los métodos ni todas las mediciones.
+CR2 linealizado arroja p = 0,0989 y el jackknife p = 0,1698. Al excluir Pichincha, el AME disminuye a 1,55 pp y el valor p del coeficiente es 0,5397. Los 24 modelos de exclusión conservan el signo positivo, pero el resultado no es significativo bajo todos los métodos ni todas las mediciones.
 
-Estado CR2: Pendiente. CR2 omitido para proteger memoria; CV3J permanece disponible.
+CR2 linealizado: EE = 0,122475; gl = 3,125; IC 95 % del coeficiente = [-0,0961; 0,6661]. No se rechaza la hipótesis nula al 5 % con CR2 ni jackknife. El valor p de CR2 no corresponde al AME.
 
 ## Información complementaria
 

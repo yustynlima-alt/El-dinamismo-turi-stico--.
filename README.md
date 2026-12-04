@@ -48,13 +48,15 @@ complementaria y no forma parte del indicador turístico principal.
 | Efecto marginal promedio | 5,31 pp |
 | IC 95 % HC1 del efecto marginal | 2,10 a 8,52 pp |
 | Valor p HC1 del coeficiente | 0,0019 |
+| Valor p CR2 linealizado del coeficiente | 0,0989 |
+| EE CR2 linealizado / gl Satterthwaite | 0,122475 / 3,125 |
 | Valor p jackknife del coeficiente | 0,1698 |
 | AME sin Pichincha | 1,55 pp |
 | AME utilizando alojamiento | 0,97 pp |
 
 La asociación principal es positiva, pero su significancia
 es sensible a la medición del turismo, la influencia de
-Pichincha y el método de inferencia.
+Pichincha y el método de inferencia. Taylor y HC1 provincial rechazan la hipótesis nula al 5 %, pero CR2 linealizado y jackknife provincial no. CR2 se refiere al coeficiente, no al AME.
 
 ## Metodología econométrica
 
@@ -67,10 +69,11 @@ Pichincha y el método de inferencia.
 - Inferencia Taylor.
 - Errores estándar agrupados por provincia.
 - Inferencia jackknife provincial.
+- CR2 sobre el modelo linealizado de trabajo, con grados de libertad de Satterthwaite; no equivale al CR2 directo del GLM.
 - Análisis de sensibilidad.
 - Exclusión individual de las 24 provincias.
 
-## Reproducibilidad computacional
+## Reproducibilidad computacional (versión histórica, antes del Issue #1)
 
 | Control | Resultado |
 |---|---|
@@ -135,8 +138,16 @@ independientes de R y en este orden:
 11. 11_pruebas_robustez.R
 12. 12_tablas_graficos_finales.R
 
-La integración final utiliza 14_integracion_quarto.R
-y los insumos documentales bibliográficos existentes.
+La secuencia anterior corresponde a la reproducción histórica. La ampliación del Issue #1 utiliza las auditorías 32–39, con las evidencias agregadas conservadas. Se verificaron 48/48 cifras poblacionales, 50/50 controles de bases, 12/12 controles consolidados del indicador, 18/18 del diseño y 15/15 grupos de evidencia de la auditoría 39.
+
+Para reconstruir las tablas ampliadas sin reestimar modelos, ejecutar desde la raíz en R, después del script 12 histórico y con las evidencias 38–39 validadas de la misma base:
+
+```r
+source("scripts/40_integrar_resultados_issue1.R", encoding = "UTF-8")
+source("scripts/14_integracion_quarto.R", encoding = "UTF-8")
+```
+
+El script 40 reutiliza los resultados CR2 auditados, no los recalcula. Para recalcular CR2, conservar primero las tablas históricas de tres métodos (script 12), ejecutar 38b2, 38c y 39 con sus auditorías previas, y después 40 y 14. No aplicar evidencias de una base diferente. No ejecutar 12 después de 40 sin repetir 40. El script 15 actualizado se ejecuta después del render. Las evidencias de los pasos 32–36 se conservan, pero sus scripts específicos todavía deben recuperarse. La reproducción ampliada y la revisión visual deben confirmarse.
 
 Para reproducir el proyecto se requiere R, Quarto,
 las fuentes de datos correspondientes y las dependencias
@@ -151,7 +162,7 @@ en el orden indicado, generar el manuscrito con:
 quarto render
 ```
 
-## Producción académica
+## Producción académica (estructura prevista, nuevo render por verificar)
 
 - 8 páginas HTML.
 - 1 documento Word.
@@ -172,15 +183,18 @@ quarto render
 - [Comparación de resultados](resultados/auditoria/comparacion_29e.csv)
 - [Dependencias verificadas](resultados/auditoria/dependencias_29d.csv)
 - [Auditoría computacional](resultados/auditoria/controles_30a.csv)
-- [Limitaciones](resultados/auditoria/limitaciones_30b.csv)
+- [Limitaciones históricas](resultados/auditoria/limitaciones_30b.csv)
+- [Auditoría metodológica Issue #1](documentacion/auditoria_metodologica_issue1_39.md)
+- [Estrategia econométrica](documentacion/estrategia_econometrica_38c.md)
+- [Limitaciones al cierre del paso 39](resultados/auditoria/limitaciones_actualizadas_39.csv)
 - [Informe HTML](_book/index.html)
 
 ## Limitaciones pendientes
 
 - Lectura integral de los 50 artículos científicos.
-- Inferencia CR2 no calculada.
+- CR2 directo sobre GLM y CR2 del AME no calculados de forma equivalente; CR2 linealizado del coeficiente disponible.
 - Verificación de la fecha efectiva del catastro turístico.
-- Concordancia documental de las proyecciones poblacionales.
+- Reproducción de la ampliación, recuperación de scripts de auditoría 32–36 y revisión de la advertencia de sincronización de renv.
 - Reproducción en otra computadora sin caché.
 - Verificación de permisos de redistribución de microdatos.
 
@@ -199,7 +213,7 @@ condiciones de las instituciones proveedoras.
 
 ## Estado de la investigación
 
-Reproducibilidad computacional local demostrada.
+Reproducibilidad computacional local demostrada para la versión histórica. La ampliación del Issue #1 requiere nuevo render y auditoría de integración; no se afirma cierre formal.
 
 Las limitaciones científicas, metodológicas y documentales
 se mantienen explícitas y requieren seguimiento.

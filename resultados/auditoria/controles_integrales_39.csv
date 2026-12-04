@@ -1,0 +1,16 @@
+"etapa","evidencia","correctos","evaluados","correcto"
+"32 - Fuentes originales","fuentes_issue1_32.csv",5,5,TRUE
+"32 - Indicadores laborales","validacion_inec_32.csv",3,3,TRUE
+"33 - Catastro turistico","validacion_catastro_33b.csv",8,8,TRUE
+"34A - Estructura poblacional","controles_poblacion_34a.csv",8,8,TRUE
+"34B - Contraste poblacional oficial","controles_poblacion_34b.csv",7,7,TRUE
+"34B - Cifras provinciales oficiales","contraste_completo_inec_34b.csv",48,48,TRUE
+"35B - Bases econometricas","controles_35b.csv",50,50,TRUE
+"36 - Indicador turistico consolidado","controles_consolidados_36.csv",12,12,TRUE
+"36C - Identificadores de alojamiento","controles_36c.csv",8,8,TRUE
+"37 - Diseno muestral consolidado","controles_consolidados_37.csv",18,18,TRUE
+"37C - Intervalos de confianza","controles_37c.csv",7,7,TRUE
+"38B - Validacion matricial CR2","prueba_numerica_cr2_38b.csv",2,2,TRUE
+"38B-2 - Validacion externa CR2","controles_externos_cr2_38b2.csv",5,5,TRUE
+"38B-2 - Calculo CR2","controles_38b.csv",10,10,TRUE
+"38C - Consolidacion econometrica","controles_38c.csv",15,15,TRUE

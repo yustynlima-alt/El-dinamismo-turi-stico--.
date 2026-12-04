@@ -1,0 +1,51 @@
+"control","correcto"
+"base_integrada_ocupados.rds identificadores validos",TRUE
+"base_integrada_ocupados.rds igual numero de filas",TRUE
+"base_integrada_ocupados.rds correspondencia de identificadores",TRUE
+"base_integrada_ocupados.rds variables individuales conservadas",TRUE
+"base_integrada_diseno.rds identificadores validos",TRUE
+"base_integrada_diseno.rds igual numero de filas",TRUE
+"base_integrada_diseno.rds correspondencia de identificadores",TRUE
+"base_integrada_diseno.rds variables individuales conservadas",TRUE
+"base_modelos_ocupados.rds identificadores validos",TRUE
+"base_modelos_ocupados.rds igual numero de filas",TRUE
+"base_modelos_ocupados.rds correspondencia de identificadores",TRUE
+"base_modelos_ocupados.rds variables individuales conservadas",TRUE
+"base_modelos_diseno.rds identificadores validos",TRUE
+"base_modelos_diseno.rds igual numero de filas",TRUE
+"base_modelos_diseno.rds correspondencia de identificadores",TRUE
+"base_modelos_diseno.rds variables individuales conservadas",TRUE
+"Tabla turistica con 24 provincias",TRUE
+"Clave provincial unica",TRUE
+"Total ratificados distintos: 29318",TRUE
+"Poblacion 2024: 17966573",TRUE
+"Formula de intensidad turistica",TRUE
+"Estandarizacion del indice turistico",TRUE
+"base_modelos_ocupados.rds filas esperadas",TRUE
+"base_modelos_ocupados.rds dominio de ocupados",TRUE
+"base_modelos_ocupados.rds codificacion laboral correcta",TRUE
+"base_modelos_ocupados.rds 70722 ocupados adecuados",TRUE
+"base_modelos_ocupados.rds 91184 otras ocupaciones",TRUE
+"base_modelos_ocupados.rds fuera del dominio sin resultado",TRUE
+"base_modelos_ocupados.rds factores de expansion validos",TRUE
+"base_modelos_ocupados.rds porcentaje ponderado concordante",TRUE
+"base_modelos_ocupados.rds sin provincias sin correspondencia",TRUE
+"base_modelos_ocupados.rds cobertura de 24 provincias",TRUE
+"base_modelos_ocupados.rds intensidad provincial correcta",TRUE
+"base_modelos_ocupados.rds indice provincial correcto",TRUE
+"base_modelos_ocupados.rds sin indice turistico faltante",TRUE
+"base_modelos_diseno.rds filas esperadas",TRUE
+"base_modelos_diseno.rds dominio de ocupados",TRUE
+"base_modelos_diseno.rds codificacion laboral correcta",TRUE
+"base_modelos_diseno.rds 70722 ocupados adecuados",TRUE
+"base_modelos_diseno.rds 91184 otras ocupaciones",TRUE
+"base_modelos_diseno.rds fuera del dominio sin resultado",TRUE
+"base_modelos_diseno.rds factores de expansion validos",TRUE
+"base_modelos_diseno.rds porcentaje ponderado concordante",TRUE
+"base_modelos_diseno.rds indicador de dominio correcto",TRUE
+"base_modelos_diseno.rds sin provincias sin correspondencia",TRUE
+"base_modelos_diseno.rds cobertura de 24 provincias",TRUE
+"base_modelos_diseno.rds intensidad provincial correcta",TRUE
+"base_modelos_diseno.rds indice provincial correcto",TRUE
+"base_modelos_diseno.rds sin indice turistico faltante",TRUE
+"Bases, tablas finales y lockfile intactos",TRUE

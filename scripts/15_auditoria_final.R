@@ -173,11 +173,25 @@ prueba('Render','DOCX contiene al menos once tablas',{
 anotar('Editorial','Inspeccion visual HTML y Word','Pendiente','Revisar legibilidad, saltos, formulas, tablas y referencias en ambos formatos')
 anotar('Bibliografia','Lectura integral y pertinencia de 50 articulos','Pendiente','Contraste parcial registrado; 0 lecturas integrales confirmadas al cierre 13G')
 anotar('Fuentes','Fecha de corte efectiva del catastro','Pendiente','Confirmar con ficha oficial y archivo original')
-anotar('Fuentes','Proyecciones oficiales 2024/2025','Pendiente','Contrastar todas las provincias con el archivo oficial y documentar la version')
-anotar('Inferencia','CR2','Pendiente','No calculado por proteccion de memoria; no imputar un resultado')
-anotar('Inferencia','Interpretacion y causalidad','Limitacion','Exposicion provincial con 24 grupos; Taylor y HC1 separados; jackknife no significativo; sin identificacion causal')
-anotar('Reproduccion','Ejecucion limpia de principio a fin','Pendiente','Se comprobara con script 99 y renv; esta auditoria no reestima modelos')
-anotar('Repositorio','README y publicacion en GitHub','Pendiente','Revisar gitignore, archivos privados y cambios antes de commit/push')
+prueba('Fuentes','Proyecciones oficiales 2024/2025: 48 cifras',{
+  p <- leer(file.path(A,'contraste_completo_inec_34b.csv'))
+  nrow(p)==48 && isTRUE(all(p$coincide))
+},'Evidencia conservada 34B; no reextrae el archivo oficial')
+prueba('Inferencia','CR2 linealizado del coeficiente y cuatro metodos',{
+  inf <- tab('T10_inferencia_modelo_principal.csv'); cr <- tab('T11_estado_CR2.csv')
+  ev <- leer(file.path(A,'resultado_cr2_38b.csv')); ct <- leer(file.path(A,'controles_38c.csv'))
+  z <- inf[inf$inferencia=='CR2 linealizado - Satterthwaite',]
+  nrow(inf)==4 && nrow(z)==1 && nrow(cr)==1 && nrow(ev)==1 &&
+    nrow(ct)==15 && isTRUE(all(ct$correcto)) && identical(cr$estado,'Calculado (linealizado)') &&
+    igual(z$coeficiente,ev$coeficiente) && igual(z$error_estandar,ev$error_estandar) &&
+    igual(z$gl,ev$grados_libertad) && igual(z$p_valor,ev$p_valor) &&
+    igual(z$limite_inferior,ev$ic95_inferior) && igual(z$limite_superior,ev$ic95_superior) &&
+    is.na(cr$efecto_marginal_pp)
+},'Contraste de evidencia guardada; no reestima el modelo')
+anotar('Inferencia','CR2 directo GLM y AME CR2','Limitacion','No calculados de forma equivalente; no se atribuye p CR2 del coeficiente al AME')
+anotar('Inferencia','Interpretacion y causalidad','Limitacion','Exposicion provincial con 24 grupos; Taylor, HC1, CR2 linealizado y jackknife separados; los dos ultimos no significativos al 5%; sin identificacion causal')
+anotar('Reproduccion','Reproduccion ampliada de Issue #1','Pendiente','La secuencia historica fue reproducida en copia local; falta repetir la ampliacion y verificar otro equipo y renv')
+anotar('Repositorio','Publicacion de la ampliacion Issue #1','Pendiente','Verificar permisos de redistribucion, visibilidad y archivos antes de commit/push')
 # 7. Inventarios y reporte; separar estados tecnicos de pendientes cientificos.
 audit <- do.call(rbind,reg)
 write.csv(audit,file.path(A,'auditoria_final_15.csv'),row.names=FALSE,fileEncoding='UTF-8')

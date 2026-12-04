@@ -8,7 +8,9 @@ Estudio cuantitativo, observacional y transversal. La unidad de análisis labora
 
 Se reconstruyó la base a partir de los microdatos de la ENEMDU anual 2025 [@inec_enemdu] y del archivo del catastro turístico identificado como primera quincena de febrero de 2025 [@mintur_catastro]. Se homologaron las claves provinciales y se verificó la cobertura de las 24 provincias. El catastro contiene 30.051 registros, de los cuales 29.328 figuran como ratificados y 29.318 corresponden a números de registro ratificados distintos. Un número de registro no equivale necesariamente a un establecimiento físico activo.
 
-La población provincial se obtuvo de las proyecciones del INEC [@inec_poblacion] mediante pobecu 0.3.1. Se usa 2024 como denominador principal y 2025 como sensibilidad. La fecha de corte efectiva del catastro y la concordancia completa con el archivo oficial de proyecciones permanecen pendientes de verificación documental.
+Los scripts 05, 06 y 07 reconstruyen los registros laborales, integran las fuentes mediante clave provincial y calculan el indicador. La auditoría 35B verificó cuatro uniones, la conservación de doce variables individuales y los identificadores de los registros reconstruidos, sin multiplicación de filas. Los 161.906 ocupados comprenden 70.722 registros con empleo adecuado y 91.184 en las demás categorías, sin errores de codificación detectados. La base provisional sin identificadores solo pudo contrastarse de forma agregada.
+
+La población provincial se obtuvo de las proyecciones del INEC [@inec_poblacion] mediante pobecu 0.3.1. Se usa 2024 como denominador principal y 2025 como sensibilidad. La auditoría 34B verificó las 48 cifras provinciales de 2024 y 2025 frente al archivo oficial Tabulados_Estimacion_Proyeccion_v2.xlsx (revisión 2024, hojas 2.1 y 2.2); no se detectaron diferencias. La fecha efectiva de extracción del catastro permanece pendiente.
 
 Las entradas internacionales por turismo del registro ESI 2025 [@inec_esi] se conservaron para auditoría complementaria. La provincia de la jefatura migratoria no identifica el destino turístico; además, solo 13 provincias registraron entradas bajo los filtros aplicados. Las 11 restantes se mantienen como no observadas, no se imputan como cero. ESI no integra el indicador principal.
 
@@ -22,11 +24,15 @@ $$T_p = 10000\frac{R_p}{P_{p,2024}},\qquad Z_p=\frac{\ln(T_p)-\overline{\ln(T)}}
 
 donde $R_p$ es el número de registros ratificados distintos y $P_{p,2024}$ es la población proyectada. La media y desviación estándar se calculan dando igual peso a cada una de las 24 provincias. No mide crecimiento temporal, gasto ni llegadas de turistas.
 
+La normalización por población facilita la comparación entre provincias de diferente tamaño; el logaritmo atenúa la asimetría y la estandarización facilita la interpretación. El denominador de 2024 precede al año laboral 2025, pero no garantiza exogeneidad. Se evaluaron alternativas por población, identificador, estado del registro, alojamiento y oferta absoluta. El alojamiento ratificado comprende 5.158 filas y 5.145 combinaciones distintas de RUC y código de establecimiento; ambas definiciones se contrastaron por separado en 36C.
+
 Los controles son edad, edad al cuadrado, sexo femenino, residencia urbana y nivel educativo categórico (educación básica como referencia).
 
 ## Diseño muestral
 
 Se construye el diseño de encuesta con UPM, estrato y factor de expansión fexp en la base completa (334.786 registros), y se obtiene el dominio de ocupados mediante subsetting del diseño. El diseño tiene 150 estratos, 7.780 UPM y 7.630 grados de libertad. No se aplica una división arbitraria de los pesos ni una corrección por población finita no documentada.
+
+La auditoría 37 verificó los identificadores y ponderaciones, la ausencia de estratos con una sola UPM y la concordancia con el diseño guardado. Para la proporción nacional se conserva el intervalo t con los grados de libertad del diseño. Los 7.630 grados de libertad muestrales no equivalen a los grados de libertad de la inferencia agrupada por provincia.
 
 ## Especificación econométrica
 
@@ -46,7 +52,9 @@ Se expresa en puntos porcentuales por unidad del índice estandarizado; no repre
 
 Se reportan por separado la varianza Taylor del diseño ENEMDU y la varianza HC1 agrupada por provincia con referencia t de 23 grados de libertad. La segunda considera la variación territorial de la exposición, pero no incorpora simultáneamente el diseño complejo. La literatura sobre inferencia agrupada motiva prestar atención al número de grupos y su influencia [@mackinnon_guia; @mackinnon_logit].
 
-Se estiman seis indicadores alternativos, la exclusión de los ocupados no clasificados y 24 modelos que omiten una provincia a la vez, conservando la escala original del índice. Para el coeficiente principal se calcula la varianza jackknife provincial centrada en la media de los coeficientes de exclusión, con referencia t aproximada de 23 grados de libertad. No se estima AME jackknife. CR2 no se calculó por el límite de memoria.
+Se estiman seis indicadores alternativos, la exclusión de los ocupados no clasificados y 24 modelos que omiten una provincia a la vez, conservando la escala original del índice. Para el coeficiente principal se calcula la varianza jackknife provincial centrada en la media de los coeficientes de exclusión, con referencia t aproximada de 23 grados de libertad. No se estima AME jackknife.
+
+Como comprobación complementaria, se calcula CR2 con grados de libertad de Satterthwaite sobre la representación linealizada de trabajo del Logit ponderado. Si $X$ es la matriz de regresores, $w_i$ los pesos normalizados y $v_i$ la varianza binomial ajustada, se transforma cada fila de $X$ por $\sqrt{w_i v_i}$ y cada residuo de respuesta por $\sqrt{w_i/v_i}$. Se adopta una varianza de trabajo identidad en esta escala transformada. La formulación de dimensión reducida fue contrastada con matrices completas y con clubSandwich 0.7.0 aplicado al modelo lineal de trabajo en datos simulados. No reproduce exactamente CR2 aplicado directamente al GLM ni incorpora simultáneamente el diseño complejo. Se calcula para el coeficiente turístico, no para el AME.
 
 ## Limitaciones
 

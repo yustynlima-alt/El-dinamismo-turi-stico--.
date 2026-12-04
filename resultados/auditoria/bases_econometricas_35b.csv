@@ -1,0 +1,3 @@
+"archivo","filas","columnas","ocupados","adecuado","otras_ocupaciones","errores_codificacion","suma_fexp","adecuado_ponderado","provincias"
+"base_modelos_ocupados.rds",161906,60,161906,70722,91184,0,8304521.98496982,38.504514586015,24
+"base_modelos_diseno.rds",334786,61,161906,70722,91184,0,8304521.98496982,38.504514586015,24

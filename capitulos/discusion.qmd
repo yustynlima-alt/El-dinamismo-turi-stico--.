@@ -25,7 +25,7 @@ La heterogeneidad entre actividades documentada por @melian2025 permite plantear
 
 Al excluir Galápagos, la derivada promedio es 5,34 puntos porcentuales. Al excluir Pichincha, disminuye a 1,55 puntos porcentuales (p del coeficiente = 0,539710). Las 24 exclusiones individuales conservan el signo positivo, pero la inferencia HC1 es significativa en 23 de ellas.
 
-La inferencia jackknife provincial arroja un valor p de 0,169834 para el coeficiente del modelo principal. No se rechaza la hipótesis nula al 5 % con este método. La incertidumbre debe interpretarse considerando que el indicador turístico solo varía entre 24 provincias y que Pichincha tiene influencia elevada.
+La inferencia CR2 linealizada arroja un valor p de 0,098911 (gl de Satterthwaite: 3,125), frente a 0,169834 con jackknife provincial, para el coeficiente del modelo principal. No se rechaza la hipótesis nula al 5 % con estos métodos. El indicador turístico solo varía entre 24 provincias y Pichincha tiene influencia elevada; su apalancamiento máximo es 0,7034. Los grados de libertad CR2 reflejan la información efectiva para el contraste bajo la varianza de trabajo adoptada, no el número de provincias.
 
 Este resultado es compatible con la necesidad de cautela planteada por @bulchand_calidad, quienes no encuentran una relación entre desarrollo turístico y calidad laboral regional en Europa. Las diferencias de contexto, indicadores e instituciones impiden comparar directamente las magnitudes. En Ecuador, @carriel_informalidad y @pozo2026 aportan razones para considerar factores estructurales que pueden coexistir con la oferta turística.
 
@@ -33,21 +33,21 @@ Las brechas descriptivas por sexo y educación deben interpretarse como diferenc
 
 La heterogeneidad sectorial es consistente con la necesidad de distinguir actividades turísticas [@subsectores_ingresos]. La estacionalidad y las condiciones de contratación discutidas por @rimini_temporales y @trabajo_decente_hotel constituyen posibles dimensiones de análisis futuro que nuestro indicador transversal no mide directamente.
 
-La alta intensidad registrada de Galápagos debe distinguirse de su influencia en el modelo ajustado. @burbano2021 documenta que la transición hacia actividades turísticas depende de oportunidades y barreras locales. Los antecedentes amazónicos y de Quevedo [@aucancela2025; @castro2024] refuerzan la conveniencia de considerar el contexto territorial, sin explicar por sí mismos la influencia de Pichincha.
+La alta intensidad registrada de Galápagos debe distinguirse de su influencia en el modelo ajustado. @burbano2021 documentan que la transición hacia actividades turísticas depende de oportunidades y barreras locales. Los antecedentes amazónicos y de Quevedo [@aucancela2025; @castro2024] refuerzan la conveniencia de considerar el contexto territorial, sin explicar por sí mismos la influencia de Pichincha.
 
 Las diferencias laborales por edad y educación son compatibles con la heterogeneidad estudiada por @quintero2025 y @vera2026. Las dimensiones de seguridad, derechos y satisfacción examinadas por @alcivar2020, @wang2024 y @choy1995 muestran el alcance limitado del empleo adecuado como aproximación a calidad laboral. La asociación entre vacantes y salarios de la hotelería estadounidense y la rotación voluntaria en otros sectores descrita por @atraccion_hotel constituye una posible línea de análisis futuro; no demuestra movilidad individual hacia el turismo ni un mecanismo comprobado en este estudio.
 
 La investigación cualitativa de @cuenca_alojamiento identifica barreras de género en hoteles de Cuenca; su alcance local no permite generalizar prevalencias al conjunto de Ecuador. Las diferencias ocupacionales en Brasil [@brasil_genero] y las desigualdades salariales por subsector [@brecha_distribucion] respaldan la necesidad de no tratar la oferta turística como homogénea. No permiten atribuir causalmente nuestras brechas individuales al turismo.
 
-Las dimensiones no monetarias destacadas por @calidad_desempaquetada y las condiciones de trabajo estudiadas por @cruceros_calidad refuerzan la distinción entre empleo adecuado y calidad laboral multidimensional. Las implicaciones de política deben interpretarse considerando la incertidumbre del jackknife y la influencia de Pichincha.
+Las dimensiones no monetarias destacadas por @calidad_desempaquetada y las condiciones de trabajo estudiadas por @cruceros_calidad refuerzan la distinción entre empleo adecuado y calidad laboral multidimensional. Las implicaciones de política deben interpretarse considerando la incertidumbre de CR2 linealizado y jackknife y la influencia de Pichincha.
 
 ## Alcance de los hallazgos e implicaciones
 
 Los resultados sugieren una asociación positiva, pero su significancia es sensible a la medición, la composición territorial y el método de inferencia. La recomendación de política no debe consistir simplemente en aumentar registros turísticos: la generación de empleo debe complementarse con condiciones laborales adecuadas y evaluación territorial, en línea con el enfoque de trabajo decente discutido por @gordillo2023 y las dimensiones laborales propuestas por @marquez2024.
 
-La prueba CR2 permanece registrada como Pendiente. No se dispone de un resultado CR2 que permita sustentar inferencias adicionales.
+El contraste CR2 linealizado refuerza la cautela: el intervalo del coeficiente incluye cero. Ello no prueba ausencia de asociación. La corrección corresponde al coeficiente y no al AME; no sustituye la inferencia de la encuesta ni equivale al CR2 directo del GLM.
 
-Los intervalos Taylor, HC1 provincial y jackknife se reportan por separado. El estudio no identifica causalidad, no mide el crecimiento temporal del turismo y no controla todas las características provinciales. Las conclusiones deben mantener estas limitaciones.
+Los intervalos Taylor, HC1 provincial, CR2 linealizado y jackknife se reportan por separado. El estudio no identifica causalidad, no mide el crecimiento temporal del turismo y no controla todas las características provinciales. Las conclusiones deben mantener estas limitaciones.
 
 
 

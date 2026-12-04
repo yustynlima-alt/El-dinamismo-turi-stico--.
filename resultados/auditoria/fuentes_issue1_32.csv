@@ -1,0 +1,6 @@
+"fuente","archivo","institucion","periodo","unidad","url","existe","MB","md5"
+"ENEMDU","datos/originales/ENEMDU/BDDenemdu_personas_2025_anual.sav","INEC","Enero-diciembre 2025","Registro individual","https://www.ecuadorencifras.gob.ec/enemdu-anual/",TRUE,108.68,"77c44daf246ed1ea80cd150fecf590e3"
+"Catastro turistico","datos/originales/MINTUR/1era-quincena-febrero-catastro-nacional-2025-banecuador.xlsx","MINTUR","Archivo febrero 2025; corte pendiente","Registro turistico","https://www.datosabiertos.gob.ec/dataset/catastro-turistico-total/resource/d50f12b0-ee90-4539-a256-f30ab59ea88e",TRUE,5.33,"406299114bd0fcafc232ba110fcc20af"
+"ESI","datos/originales/ESI/ESI2025.csv","INEC","2025","Movimiento migratorio","https://www.ecuadorencifras.gob.ec/entradas-y-salidas-internacionales/",TRUE,1983.39,"90c0a89e62009269883f0a5e9e11b26d"
+"Proyecciones poblacionales","datos/originales/Poblacion/proyecciones_extraidas_pobecu.csv","INEC mediante pobecu","2024 y 2025","Provincia-anio","https://www.ecuadorencifras.gob.ec/proyecciones-poblacionales/",TRUE,0,"84925992ce1b9443bf36aa8aa2e74f0c"
+"Base analitica original","datos/BASE DE DATOS.xlsx","Elaboracion propia","2025","Registro individual ocupado",NA,TRUE,5.96,"de046d794446330fcf082195d1bb613a"
