@@ -1,0 +1,2 @@
+"institucion","operacion","fecha_referencia","periodos","intermediario","version_paquete","url_inec","url_paquete","fecha_extraccion"
+"INEC","Estimaciones y proyecciones de poblacion, revision 2024","30 de junio de cada anio","2024 y 2025","Paquete R pobecu","0.3.1","https://www.ecuadorencifras.gob.ec/proyecciones-poblacionales/","https://CRAN.R-project.org/package=pobecu","2026-12-01"

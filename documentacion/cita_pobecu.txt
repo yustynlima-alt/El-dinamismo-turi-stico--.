@@ -1,0 +1,14 @@
+To cite package ‘pobecu’ in publications use:
+
+  Salas Guerrero, R. F. (2026). pobecu: Population of Ecuador by
+  Province, Canton and Parish (Población del Ecuador por Provincia,
+  Cantón y Parroquia). R package version 0.3.1.
+  https://doi.org/10.32614/CRAN.package.pobecu
+
+  INEC (2024). Estimaciones y Proyecciones de Población del Ecuador,
+  Revisión 2024. Quito: Instituto Nacional de Estadística y Censos.
+  https://www.ecuadorencifras.gob.ec/proyecciones-poblacionales/
+
+To see these entries in BibTeX format, use 'print(<citation>,
+bibtex=TRUE)', 'toBibtex(.)', or set
+'options(citation.bibtex.max=999)'.
