@@ -1,0 +1,5 @@
+"metodo","provincias","correlacion"
+"Pearson",24,0.404386744571247
+"Spearman",24,0.0904347826086956
+"Pearson sin Galapagos",23,0.0531814428553914
+"Spearman sin Galapagos",23,-0.033596837944664

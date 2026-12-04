@@ -1,24 +1,29 @@
 project:
   type: book
-
+  output-dir: _book
+  execute-dir: project
 book:
-  title: "El dinamismo turístico y su relación con la calidad del empleo en Ecuador"
-  author: "Andy Lima, Isaac Guevara"
-  date: "23/10/2026"
+  title: Intensidad turística y su relación con la calidad del empleo en Ecuador
+  author: Andy Lima, Isaac Guevara
+  date: '2026-12-01'
   chapters:
-    - index.qmd
-    - capitulos/introduccion.qmd
-    - references.qmd
-
+  - index.qmd
+  - capitulos/introduccion.qmd
+  - capitulos/marco_teorico.qmd
+  - capitulos/metodologia.qmd
+  - capitulos/resultados.qmd
+  - capitulos/discusion.qmd
+  - capitulos/conclusiones.qmd
+  - references.qmd
+lang: es
 bibliography: references.bib
-
 format:
   html:
-    theme:
-      - cosmo
-      - brand
-  pdf:
-    documentclass: scrreprt
-
-editor: visual
-
+    theme: cosmo
+    toc: true
+  docx:
+    toc: true
+execute:
+  echo: false
+  warning: false
+  message: false

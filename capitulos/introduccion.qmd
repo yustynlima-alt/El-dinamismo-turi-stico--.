@@ -1,5 +1,20 @@
-title: "El dinamismo turístico y su relación con la calidad del empleo en Ecuador" author: "Andy Lima, Isaac Guevara" \# Introducción
+# Introducción
 
-En las últimas décadas, el turismo se ha posicionado como uno de los sectores económicos con mayor capacidad de dinamización territorial, atracción de inversiones y generación de empleo en el Ecuador. Sin embargo, en la literatura económica reciente existe un debate abierto no solo sobre la cantidad de puestos de trabajo que crea el sector, sino fundamentalmente sobre su calidad —caracterizada a menudo por la informalidad, la estacionalidad, los niveles de ingresos y el acceso a la seguridad social—.
+El turismo puede ampliar la demanda de servicios y empleo en los territorios. Sin embargo, más actividad no supone necesariamente mejores condiciones laborales. En Ecuador, las diferencias territoriales y la heterogeneidad de los mercados de trabajo motivan evaluar la relación entre oferta turística registrada y empleo adecuado.
 
-A nivel provincial, las disparidades en la infraestructura, la llegada de visitantes y la madurez de la oferta turística generan efectos heterogéneos sobre los mercados laborales locales. Mientras que algunas provincias presentan un alto dinamismo turístico...
+La pregunta de investigación es: ¿qué asociación existe entre la intensidad provincial de la oferta turística registrada y la probabilidad de empleo adecuado de las personas ocupadas en Ecuador durante 2025?
+
+## Objetivo general
+
+Analizar la asociación entre la intensidad provincial de la oferta turística registrada y la probabilidad individual de empleo adecuado en Ecuador, considerando características sociodemográficas y la incertidumbre estadística.
+
+## Objetivos específicos
+
+- Construir y documentar una medida comparable de intensidad de oferta turística en las 24 provincias.
+- Describir el empleo adecuado y su heterogeneidad territorial e individual con ponderación de encuesta.
+- Estimar la asociación mediante modelos de elección binaria y evaluar su sensibilidad a la medición, la inferencia y las provincias influyentes.
+
+## Hipótesis de trabajo
+
+Se evalúa si el coeficiente del índice turístico es distinto de cero, con una expectativa de asociación positiva. Esta expectativa orienta la interpretación, no constituye una hipótesis prerregistrada. No se establece una relación causal.
+

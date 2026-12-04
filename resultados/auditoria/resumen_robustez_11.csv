@@ -1,0 +1,2 @@
+"coef_principal","coef_sin_galapagos","marginal_principal_pp","marginal_sin_galapagos_pp","coef_min_loo","coef_max_loo","exclusiones_con_signo_positivo","exclusiones_p_menor_005","provincia_mayor_influencia","p_jackknife","estado_cr2"
+0.285023469030755,0.286776660563903,5.31066585202428,5.34236541484223,0.0860002670575686,0.321293349690008,24,23,"pichincha",0.169834403120988,"Pendiente"

@@ -1,0 +1,54 @@
+# Metodología
+
+## Diseño, población y unidad de análisis
+
+Estudio cuantitativo, observacional y transversal. La unidad de análisis laboral corresponde a registros de personas ocupadas de 15 años o más de la ENEMDU anual 2025; la variable explicativa turística es provincial. Se conserva el dominio de ocupados (161.906 registros), incluidos 450 ocupados no clasificados, y se evalúa su exclusión como sensibilidad.
+
+## Fuentes y reconstrucción
+
+Se reconstruyó la base a partir de los microdatos de la ENEMDU anual 2025 [@inec_enemdu] y del archivo del catastro turístico identificado como primera quincena de febrero de 2025 [@mintur_catastro]. Se homologaron las claves provinciales y se verificó la cobertura de las 24 provincias. El catastro contiene 30.051 registros, de los cuales 29.328 figuran como ratificados y 29.318 corresponden a números de registro ratificados distintos. Un número de registro no equivale necesariamente a un establecimiento físico activo.
+
+La población provincial se obtuvo de las proyecciones del INEC [@inec_poblacion] mediante pobecu 0.3.1. Se usa 2024 como denominador principal y 2025 como sensibilidad. La fecha de corte efectiva del catastro y la concordancia completa con el archivo oficial de proyecciones permanecen pendientes de verificación documental.
+
+Las entradas internacionales por turismo del registro ESI 2025 [@inec_esi] se conservaron para auditoría complementaria. La provincia de la jefatura migratoria no identifica el destino turístico; además, solo 13 provincias registraron entradas bajo los filtros aplicados. Las 11 restantes se mantienen como no observadas, no se imputan como cero. ESI no integra el indicador principal.
+
+## Variables
+
+La variable dependiente toma valor 1 si la condición de actividad es empleo adecuado/pleno (condact = 1) y 0 para las demás categorías de ocupación (condact = 2 a 6). Es una aproximación a la calidad del empleo, no un índice multidimensional ni una medida exclusiva de trabajadores turísticos.
+
+Para la provincia $p$, el indicador se construye como:
+
+$$T_p = 10000\frac{R_p}{P_{p,2024}},\qquad Z_p=\frac{\ln(T_p)-\overline{\ln(T)}}{s_{\ln(T)}}$$
+
+donde $R_p$ es el número de registros ratificados distintos y $P_{p,2024}$ es la población proyectada. La media y desviación estándar se calculan dando igual peso a cada una de las 24 provincias. No mide crecimiento temporal, gasto ni llegadas de turistas.
+
+Los controles son edad, edad al cuadrado, sexo femenino, residencia urbana y nivel educativo categórico (educación básica como referencia).
+
+## Diseño muestral
+
+Se construye el diseño de encuesta con UPM, estrato y factor de expansión fexp en la base completa (334.786 registros), y se obtiene el dominio de ocupados mediante subsetting del diseño. El diseño tiene 150 estratos, 7.780 UPM y 7.630 grados de libertad. No se aplica una división arbitraria de los pesos ni una corrección por población finita no documentada.
+
+## Especificación econométrica
+
+El Logit ajustado (M2) es la especificación principal:
+
+$$\Pr(Y_{ip}=1\mid Z_p,X_i)=\Lambda(\alpha+\beta Z_p+\gamma^\top X_i),\qquad \Lambda(t)=\frac{1}{1+e^{-t}}$$
+
+Se estima también un Logit sin controles (M1), un Probit ajustado (M3) y un modelo lineal de probabilidad ajustado (M4). No se incluyen efectos fijos provinciales porque absorberían el indicador turístico, constante dentro de cada provincia.
+
+El efecto marginal promedio (AME) del Logit se calcula como una derivada local ponderada:
+
+$$AME=100\,\hat\beta\frac{\sum_i w_i\hat p_i(1-\hat p_i)}{\sum_i w_i}$$
+
+Se expresa en puntos porcentuales por unidad del índice estandarizado; no representa un cambio discreto exacto ni un efecto causal. Los intervalos de los AME se calculan mediante el método delta, condicional a los pesos y covariables observados.
+
+## Inferencia y robustez
+
+Se reportan por separado la varianza Taylor del diseño ENEMDU y la varianza HC1 agrupada por provincia con referencia t de 23 grados de libertad. La segunda considera la variación territorial de la exposición, pero no incorpora simultáneamente el diseño complejo. La literatura sobre inferencia agrupada motiva prestar atención al número de grupos y su influencia [@mackinnon_guia; @mackinnon_logit].
+
+Se estiman seis indicadores alternativos, la exclusión de los ocupados no clasificados y 24 modelos que omiten una provincia a la vez, conservando la escala original del índice. Para el coeficiente principal se calcula la varianza jackknife provincial centrada en la media de los coeficientes de exclusión, con referencia t aproximada de 23 grados de libertad. No se estima AME jackknife. CR2 no se calculó por el límite de memoria.
+
+## Limitaciones
+
+La asociación puede estar influida por estructura productiva, ingreso territorial, urbanización y otras características provinciales omitidas. El diseño transversal no identifica dirección causal ni cambios en el tiempo. No se presenta la estrategia como prerregistrada.
+

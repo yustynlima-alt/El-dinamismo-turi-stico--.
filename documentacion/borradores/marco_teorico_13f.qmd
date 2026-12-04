@@ -1,0 +1,59 @@
+---
+title: "Marco teórico — borrador ampliado"
+lang: es
+bibliography: referencias_13f.bib
+---
+
+# Turismo, territorio y mercado laboral
+
+La oferta turística puede contribuir a ampliar la demanda de trabajo mediante actividades de alojamiento, alimentación, transporte y servicios relacionados. Sin embargo, la expansión de las oportunidades de empleo no implica necesariamente mejoras en las condiciones de contratación, remuneración o protección laboral. El análisis de 148 economías de @nguyen2025 vincula el consumo y la inversión turística con el empleo agregado, y destaca el papel del entorno institucional. Su resultado no permite inferir directamente la probabilidad individual de empleo adecuado en Ecuador.
+
+En Ecuador, @quintana2024 analiza el empleo turístico durante la recuperación posterior a la pandemia. Este antecedente permite situar la evolución del sector, mientras que @gordillo2023 aborda la relación entre política turística y trabajo decente. La distinción entre volumen de empleo y condiciones laborales es central para evaluar el desarrollo territorial.
+
+El análisis territorial de @faber2019 muestra que los beneficios económicos locales del turismo pueden extenderse a otras actividades, sin que los resultados locales sean equivalentes a los nacionales. En Brasil, @ribeiro2024 vincula el empleo turístico de largo plazo con especialización, densidad poblacional y diversificación.
+
+El metaanálisis de @meta_turismo2026 identifica una asociación positiva modesta con la cantidad de empleo y heterogeneidad según las mediciones y métodos utilizados. La evidencia no implica que un incremento de la oferta turística garantice trabajo adecuado.
+
+En Ecuador, @reinoso2025 contextualiza la transformación del trabajo vinculada al turismo, aunque el resumen consultado no permite verificar una estimación empírica. @lopez2024 describe la expansión de la actividad turística en Pichincha, Guayas, Azuay y Galápagos. Por su parte, @roque2026 relaciona indicadores turísticos con el PIB real y reconoce la limitación de su serie temporal.
+
+Los estudios territoriales también muestran diferencias de contexto. @burbano2021 examina las oportunidades y barreras de diversificación de los medios de vida en Galápagos; @aucancela2025 estudia el turismo comunitario amazónico y sus asociaciones con PIB, desempleo y pobreza; @castro2024 describe el desarrollo turístico local de Quevedo. Sus resultados no son estimaciones de la probabilidad individual de empleo adecuado.
+
+En Eslovenia, @alpes_empleo examina relaciones temporales entre llegadas de turistas y empleo de alojamiento. El diseño de series temporales difiere del corte transversal provincial utilizado aquí.
+
+# Calidad del empleo y heterogeneidad sectorial
+
+La calidad laboral es multidimensional: incluye remuneración, jornada, estabilidad, protección social y condiciones de trabajo. @marquez2024 plantea una propuesta conceptual para estudiar las condiciones de trabajo del turismo en América Latina. En Europa, @melian2025 identifica diferencias de calidad entre actividades de alojamiento, alimentación y servicios de intermediación turística. Por ello, no es apropiado considerar todas las actividades turísticas como homogéneas.
+
+La variable dependiente de este estudio es una aproximación parcial: distingue el empleo adecuado/pleno de los demás empleos entre las personas ocupadas de 15 años o más. No constituye un índice exhaustivo de trabajo decente ni una medida exclusiva de la calidad del empleo turístico.
+
+La literatura sectorial distingue condiciones salariales, estabilidad y oportunidades de desarrollo. @rimini_temporales estudia la precariedad y las percepciones de los trabajadores estacionales en Italia. @trabajo_decente_hotel aborda las barreras para mejorar las condiciones laborales en hotelería.
+
+La composición de las actividades también importa: @subsectores_ingresos examina diferencias de ingresos turísticos por llegada asociadas a la distribución del empleo sectorial. Estos ingresos no equivalen a los salarios de los trabajadores.
+
+La revisión sistemática de @wang2024 organiza el trabajo decente en turismo y hotelería en seis ámbitos, incluyendo derechos laborales, género, salud y calidad del empleo. @choy1995 ilustra que las remuneraciones y la satisfacción laboral no tienen por qué evolucionar de la misma manera. @alcivar2020 documenta carencias en prevención de riesgos laborales en Ecuador, una dimensión no observada en nuestra definición binaria.
+
+En el sector hotelero estadounidense, @atraccion_hotel encuentra relaciones entre salarios, vacantes y rotación voluntaria en otras industrias. Esta evidencia se refiere a movilidad laboral, no a empleo adecuado, y su extrapolación a Ecuador requiere cautela.
+
+# Factores individuales y diferencias territoriales
+
+La informalidad y las características estructurales del mercado de trabajo son relevantes en Ecuador. @carriel_informalidad reporta una asociación negativa entre informalidad y calidad laboral en su análisis regional. @pozo2026 documenta heterogeneidad de perfiles laborales mediante datos de la ENEMDU 2024. Estas investigaciones justifican considerar características individuales, pero no prueban la asociación territorial estimada en el presente trabajo.
+
+El género constituye otra dimensión de análisis. @hernandez_genero estudia indicadores agregados de igualdad de género en Sudamérica y encuentra una relación positiva con los ingresos turísticos internacionales. Ese resultado no es equivalente a la probabilidad individual de empleo adecuado y no permite atribuir a la oferta turística las brechas laborales por sexo observadas en Ecuador.
+
+Para Ecuador, @linthon2024 muestra que las probabilidades de distintas condiciones laborales varían con educación, experiencia y género. En España, @casado2016 relaciona las diferencias salariales de hotelería con características de trabajadores y ocupaciones.
+
+@genero_indice identifica brechas de calidad laboral por género en hotelería, mientras que @sudamerica_mujeres analiza la participación femenina por sectores en Sudamérica y el Caribe. Una mayor participación laboral no demuestra mejores condiciones de empleo.
+
+El análisis de @quintero2025 identifica un deterioro de la calidad del empleo tras la pandemia con especial incidencia en jóvenes y trabajadores de menor escolaridad. @vera2026 estudia cambios en la composición de la población con empleo adecuado en Ecuador. Estos antecedentes justifican considerar la heterogeneidad individual sin asumir que las características observadas causan las diferencias de empleo.
+
+# Brecha de investigación y planteamiento
+
+La literatura consultada combina medidas agregadas de empleo, estudios de condiciones laborales dentro del sector y análisis territoriales. @bulchand_calidad resulta especialmente próximo por su análisis regional de calidad laboral, aunque utiliza indicadores subjetivos europeos. El aporte específico del presente estudio consiste en vincular una medida provincial de intensidad de oferta turística registrada con el empleo adecuado individual en las 24 provincias ecuatorianas, usando ENEMDU anual 2025, ponderación y controles sociodemográficos.
+
+Se plantea evaluar una asociación, no identificar un efecto causal. La medición transversal no permite observar crecimiento turístico ni descartar factores territoriales omitidos. La revisión disponible no autoriza afirmar que no existan otros trabajos con una estrategia similar.
+
+
+
+::: {.callout-note}
+Borrador provisional: 32 antecedentes con contraste parcial de contenido. Quedan 18 artículos temáticos pendientes de contraste y no se acredita lectura integral de los 50.
+:::

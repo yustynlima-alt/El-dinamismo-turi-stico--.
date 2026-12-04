@@ -1,139 +1,67 @@
----
-title: "Marco teórico"
-lang: es
-author: "Andy Lima, Isaac Guevara"
----
+# Marco teórico
 
-## Revisión de literatura
 
-### Esquema de la revisión
+## Turismo, territorio y mercado laboral
 
-La revisión reúne 50 artículos organizados en siete ejes temáticos, que van del vínculo general entre turismo y empleo hasta los métodos para medir la calidad del empleo.
+La oferta turística puede contribuir a ampliar la demanda de trabajo mediante actividades de alojamiento, alimentación, transporte y servicios relacionados. Sin embargo, la expansión de las oportunidades de empleo no implica necesariamente mejoras en las condiciones de contratación, remuneración o protección laboral. El análisis de 148 economías de @nguyen2025 vincula el consumo y la inversión turística con el empleo agregado, y destaca el papel del entorno institucional. Su resultado no permite inferir directamente la probabilidad individual de empleo adecuado en Ecuador.
 
-```{mermaid}
-flowchart LR
-    T["Turismo y calidad<br/>del empleo en Ecuador"]
-    T --> A["Turismo y empleo en Ecuador<br/>(13 artículos)"]
-    T --> B["Calidad del empleo y sus determinantes<br/>(7 artículos)"]
-    T --> C["Trabajo decente: evidencia internacional<br/>(5 artículos)"]
-    T --> D["Turismo comunitario, pobreza y desarrollo local<br/>(7 artículos)"]
-    T --> E["Talento humano y formación<br/>(10 artículos)"]
-    T --> F["Satisfacción y condiciones de trabajo<br/>(5 artículos)"]
-    T --> G["Género y empleo juvenil<br/>(3 artículos)"]
-```
+En Ecuador, @quintana2024 analiza el empleo turístico durante la recuperación posterior a la pandemia. Este antecedente permite situar la evolución del sector, mientras que @gordillo2023 aborda la relación entre política turística y trabajo decente. La distinción entre volumen de empleo y condiciones laborales es central para evaluar el desarrollo territorial.
 
-### Revisión por ejes temáticos
+El análisis territorial de @faber2019 muestra que los beneficios económicos locales del turismo pueden extenderse a otras actividades, sin que los resultados locales sean equivalentes a los nacionales. En Brasil, @ribeiro2024 vincula el empleo turístico de largo plazo con especialización, densidad poblacional y diversificación.
 
-#### Turismo y empleo en Ecuador
+El metaanálisis de @meta_turismo2026 identifica una asociación positiva modesta con la cantidad de empleo y heterogeneidad según las mediciones y métodos utilizados. La evidencia no implica que un incremento de la oferta turística garantice trabajo adecuado.
 
-Reinoso Haro y del Salto Dávila (2025) evalúan el impacto del turismo en el mercado laboral ecuatoriano. Es una referencia directa para la pregunta central de esta investigación, porque vincula la actividad turística con el empleo en el país.
+En Ecuador, @reinoso2025 contextualiza la transformación del trabajo vinculada al turismo, aunque el resumen consultado no permite verificar una estimación empírica. @lopez2024 describe la expansión de la actividad turística en Pichincha, Guayas, Azuay y Galápagos. Por su parte, @roque2026 relaciona indicadores turísticos con el PIB real y reconoce la limitación de su serie temporal.
 
-Quintana Puga (2024) examina el empleo en el sector turístico de Ecuador después de la pandemia de Covid-19. Permite contextualizar la evolución reciente del empleo turístico y los choques que afectaron al sector.
+Los estudios territoriales también muestran diferencias de contexto. @burbano2021 examina las oportunidades y barreras de diversificación de los medios de vida en Galápagos; @aucancela2025 estudia el turismo comunitario amazónico y sus asociaciones con PIB, desempleo y pobreza; @castro2024 describe el desarrollo turístico local de Quevedo. Sus resultados no son estimaciones de la probabilidad individual de empleo adecuado.
 
-El análisis comparativo entre data turística y empleo contrasta indicadores del turismo con indicadores del mercado laboral. Es cercano al objetivo de esta investigación.
+En Eslovenia, @alpes_empleo examina relaciones temporales entre llegadas de turistas y empleo de alojamiento. El diseño de series temporales difiere del corte transversal provincial utilizado aquí.
 
-El análisis de la participación del turismo en los ingresos nacionales de Ecuador entre 2012 y 2023 sitúa el peso económico del sector. Aporta contexto macroeconómico para el problema de investigación.
+La perspectiva territorial de @suecia_regional desagrega los beneficios económicos del turismo por ocupación. @grecia_regional estudia los encadenamientos del turismo con el empleo regional y @elasticidades_turismo muestra que las elasticidades laborales varían entre países. El multiplicador de empleo femenino también difiere según el contexto nacional [@campos2019].
 
-El artículo sobre el turismo en la economía ecuatoriana (*Journal of Tourism and Heritage Research*) analiza el papel del sector en la economía del país. Aporta contexto sobre su importancia económica.
+En conjunto, estos estudios permiten distinguir el volumen de empleo de las condiciones laborales. @pena2020 examina los ODS 5 y 8 en la Unión Europea y documenta diferencias entre empleo, igualdad y remuneración.
 
-Arana Luna (2020) estudia la incidencia del turismo en el empleo del cantón La Maná en su tesis de ECOTEC. Aporta un caso local de la relación entre turismo y empleo.
+## Calidad del empleo y heterogeneidad sectorial
 
-Burbano y Meredith (2021) analizan los efectos del crecimiento turístico en las islas Galápagos (*Journal of Sustainable Tourism*). Galápagos es una provincia clave en esta investigación, por su alta oferta turística y su alto empleo de calidad.
+La calidad laboral es multidimensional: incluye remuneración, jornada, estabilidad, protección social y condiciones de trabajo. @marquez2024 plantea una propuesta conceptual para estudiar las condiciones de trabajo del turismo en América Latina. En Europa, @melian2025 identifica diferencias de calidad entre actividades de alojamiento, alimentación y servicios de intermediación turística. Por ello, no es apropiado considerar todas las actividades turísticas como homogéneas.
 
-El análisis post-pandemia y de perspectivas de reactivación del sector turístico en Guayaquil estudia la recuperación del sector. Aporta el contexto de un destino urbano importante.
+La variable dependiente de este estudio es una aproximación parcial: distingue el empleo adecuado/pleno de los demás empleos entre las personas ocupadas de 15 años o más. No constituye un índice exhaustivo de trabajo decente ni una medida exclusiva de la calidad del empleo turístico.
 
-El estudio sobre la competitividad del sector turístico en Riobamba evalúa las condiciones del destino. Aporta una referencia sobre el dinamismo turístico a escala local.
+La literatura sectorial distingue condiciones salariales, estabilidad y oportunidades de desarrollo. @rimini_temporales estudia la precariedad y las percepciones de los trabajadores estacionales en Italia. @trabajo_decente_hotel aborda las barreras para mejorar las condiciones laborales en hotelería.
 
-Roque Barrera y Uriguen Aguirre (2025) estudian la contribución del turismo al crecimiento económico de Ecuador (*Ciencia y Educación*). Aporta el argumento económico a favor del turismo.
+La composición de las actividades también importa: @subsectores_ingresos examina diferencias de ingresos turísticos por llegada asociadas a la distribución del empleo sectorial. Estos ingresos no equivalen a los salarios de los trabajadores.
 
-El artículo sobre el impacto del desempleo en el desarrollo sostenible del turismo en Ecuador (*Opuntia Brava*) relaciona el mercado laboral con la sostenibilidad del sector. Aporta una conexión entre empleo y turismo en sentido inverso.
+La revisión sistemática de @wang2024 organiza el trabajo decente en turismo y hotelería en seis ámbitos, incluyendo derechos laborales, género, salud y calidad del empleo. @choy1995 ilustra que las remuneraciones y la satisfacción laboral no tienen por qué evolucionar de la misma manera. @alcivar2020 documenta carencias en prevención de riesgos laborales en Ecuador, una dimensión no observada en nuestra definición binaria.
 
-El trabajo con modelo Probit sobre los determinantes del gasto del turista en el corredor Santa Bárbara, Azuay, estudia la demanda turística. Aporta el lado del gasto turístico, y utiliza un tipo de modelo de elección binaria cercano al de esta investigación.
+En el sector hotelero estadounidense, @atraccion_hotel encuentra relaciones entre salarios, vacantes y rotación voluntaria en otras industrias. Esta evidencia se refiere a movilidad laboral, no a empleo adecuado, y su extrapolación a Ecuador requiere cautela.
 
-El artículo de Atlantis Press sobre indicadores económicos del turismo por regiones de Ecuador considera el empleo formal e informal. Es cercano al enfoque territorial de esta investigación.
+@calidad_desempaquetada distingue diez dimensiones de calidad laboral, incluyendo aspectos no monetarios. En cruceros, @cruceros_calidad reporta condiciones precarias especialmente entre trabajadores no oficiales. Ambas investigaciones ilustran dimensiones que nuestra variable binaria de empleo adecuado no identifica.
 
-#### Calidad del empleo y sus determinantes
+## Factores individuales y diferencias territoriales
 
-Quintero Montaño, Linthon Delgado y Espinosa Calderón (2025) estudian los efectos asimétricos de la pandemia de Covid-19 sobre la calidad del empleo urbano. Interesa porque trata la calidad del empleo y no solo su cantidad.
+La informalidad y las características estructurales del mercado de trabajo son relevantes en Ecuador. @carriel_informalidad reporta una asociación negativa entre informalidad y calidad laboral en su análisis regional. @pozo2026 documenta heterogeneidad de perfiles laborales mediante datos de la ENEMDU 2024. Estas investigaciones justifican considerar características individuales, pero no prueban la asociación territorial estimada en el presente trabajo.
 
-Flores (2024) analiza el empleo adecuado en Ecuador durante 2023 con modelos Logit, Probit y aprendizaje automático. Es cercano a la metodología de esta investigación, por usar modelos de elección binaria sobre el empleo adecuado.
+El género constituye otra dimensión de análisis. @hernandez_genero estudia indicadores agregados de igualdad de género en Sudamérica y encuentra una relación positiva con los ingresos turísticos internacionales. Ese resultado no es equivalente a la probabilidad individual de empleo adecuado y no permite atribuir a la oferta turística las brechas laborales por sexo observadas en Ecuador.
 
-El estudio de la Universidad del Azuay sobre los factores relacionados con la calidad del empleo en Ecuador entre 2019 y 2023 emplea un modelo Logit. Sirve de antecedente metodológico para estimar la probabilidad de tener empleo de calidad.
+Para Ecuador, @linthon2024 muestra que las probabilidades de distintas condiciones laborales varían con educación, experiencia y género. En España, @casado2016 relaciona las diferencias salariales de hotelería con características de trabajadores y ocupaciones.
 
-El trabajo de *Innova Science Journal* aplica minería de datos al ingreso laboral en Ecuador y compara el modelo de probabilidad lineal, el Logit y el Probit. Aporta criterios para justificar la elección entre especificaciones de modelos binarios.
+@genero_indice identifica brechas de calidad laboral por género en hotelería, mientras que @sudamerica_mujeres analiza la participación femenina por sectores en Sudamérica y el Caribe. Una mayor participación laboral no demuestra mejores condiciones de empleo.
 
-Vera Ortega et al. (2026) analizan los cambios estructurales en la composición del empleo adecuado en Ecuador (*Polo del Conocimiento*). Aporta la evolución reciente del empleo adecuado.
+El análisis de @quintero2025 identifica un deterioro de la calidad del empleo tras la pandemia con especial incidencia en jóvenes y trabajadores de menor escolaridad. @vera2026 estudia cambios en la composición de la población con empleo adecuado en Ecuador. Estos antecedentes justifican considerar la heterogeneidad individual sin asumir que las características observadas causan las diferencias de empleo.
 
-El estudio sobre los determinantes de la situación laboral de los ecuatorianos compara modelos estadísticos (*Revista de Ciencias Sociales*). Es un antecedente metodológico para elegir el modelo.
+La evidencia sobre hotelería española indica que las desigualdades salariales se relacionan con la composición ocupacional y otras características [@brecha_espana; @genero_salarios2023; @oliver_sard]. @brecha_distribucion muestra que estas diferencias varían entre actividades y niveles salariales. @bakas2018 y @mooney2020 aportan perspectivas críticas sobre las normas de género en el turismo.
 
-El análisis de la dinámica del empleo en Ecuador entre 2007 y 2016 con un modelo Logit (Universidad Andina) estudia la evolución del empleo en el país. Es un antecedente metodológico.
+En América Latina, @cuenca_alojamiento identifica barreras de género en hoteles de Cuenca; @peru_genero examina la autonomía económica y las normas familiares en Pisac, y @brasil_genero documenta segregación ocupacional en Brasil. @mendez2026 y @nassani2019 aportan evidencia internacional sobre participación femenina, condiciones contractuales y empoderamiento. Ninguno de estos resultados equivale a nuestro indicador individual de empleo adecuado.
 
-#### Trabajo decente y calidad del empleo turístico: evidencia internacional
+## Brecha de investigación y planteamiento
 
-Gordillo y Longart (2023) discuten si la política turística de Ecuador avanza hacia la Agenda 2030 en materia de trabajo decente. Conecta el turismo con el ODS 8 y es base para el marco teórico sobre trabajo decente.
+La literatura consultada combina medidas agregadas de empleo, estudios de condiciones laborales dentro del sector y análisis territoriales. @bulchand_calidad resulta especialmente próximo por su análisis regional de calidad laboral, aunque utiliza indicadores subjetivos europeos. El aporte específico del presente estudio consiste en vincular una medida provincial de intensidad de oferta turística registrada con el empleo adecuado individual en las 24 provincias ecuatorianas, usando ENEMDU anual 2025, ponderación y controles sociodemográficos.
 
-El artículo de *Tourism Review* pregunta si el desarrollo turístico se asocia con empleo de baja calidad. Su pregunta es muy cercana a la de esta investigación, por lo que es una referencia central.
+Se plantea evaluar una asociación, no identificar un efecto causal. La medición transversal no permite observar crecimiento turístico ni descartar factores territoriales omitidos. La revisión disponible no autoriza afirmar que no existan otros trabajos con una estrategia similar.
 
-El estudio sobre un índice de calidad del empleo para el sector turístico en Uruguay propone una forma de medir la calidad del empleo en turismo. Es una referencia para definir y medir calidad del empleo.
 
-Nguyen et al. (2025) estudian la contribución del turismo al empleo con evidencia global (*Journal of Economics and Development*). Aporta el contexto internacional de la relación entre turismo y empleo.
 
-Ribeiro et al. (2024) analizan los determinantes del empleo turístico en microrregiones de Brasil (*Journal of Regional Science*). Su enfoque subnacional es comparable con el análisis provincial de esta investigación.
 
-#### Turismo comunitario, pobreza y desarrollo local
 
-Aucancela Chimbolema et al. (2025) analizan los efectos del turismo comunitario sobre indicadores socioeconómicos de las provincias del oriente ecuatoriano. Aporta una mirada provincial sobre territorios amazónicos.
+La revisión de literatura comprende 50 artículos temáticos contrastados mediante resúmenes o secciones disponibles. No constituye una revisión sistemática ni acredita la lectura integral de todos los textos. La matriz documental permite identificar la fuente, el alcance y las limitaciones de cada contraste.
 
-El estudio sobre el impacto del turismo en el alivio de la pobreza en Ecuador conecta la actividad turística con el bienestar de los hogares. Aporta el argumento del turismo como herramienta de desarrollo.
-
-El trabajo sobre emprendimientos sociales y turismo en la costa ecuatoriana trata iniciativas locales de base comunitaria. Aporta casos de turismo como fuente de ingresos en territorios costeros.
-
-El estudio sobre el prisma comunitario de los impactos del turismo en Puerto López analiza cómo percibe la comunidad los efectos de la actividad turística. Aporta una perspectiva local de los impactos.
-
-El estudio de percepción sobre la influencia del turismo en la Laguna de Quilotoa recoge las opiniones de la población local. Aporta evidencia cualitativa sobre los efectos del turismo en una comunidad andina.
-
-El trabajo sobre turismo comunitario como alternativa para el desarrollo local en Lago Verde, Quilotoa, plantea esta modalidad como vía de desarrollo para la comunidad. Complementa los estudios de impacto en la zona.
-
-El estudio sobre el turismo como motor de desarrollo económico local en Quevedo entre 2000 y 2022 (*Revista Veritas*) revisa su papel en la economía del cantón. Aporta un caso de desarrollo local.
-
-#### Talento humano, competencias y formación
-
-El estudio sobre las tendencias en la demanda laboral del sector turístico ecuatoriano (*Siembra*, Redalyc) describe qué perfiles busca el sector. Aporta la mirada de la demanda de trabajo turístico.
-
-El trabajo sobre competencias laborales en el sector turístico propone un modelo de formación profesional para Chimborazo. Relaciona la formación con las exigencias del sector, un factor vinculado con la calidad del empleo.
-
-El análisis de la empleabilidad de graduados de Hotelería y Turismo en Guayaquil trata la inserción de los egresados en el mercado laboral turístico. Aporta la relación entre formación y acceso al empleo.
-
-El estudio sobre políticas y estrategias de inserción laboral y calidad del servicio turístico en Tena (*Ciencia Latina*) vincula la inserción de trabajadores con la calidad del servicio. Aporta un caso del oriente ecuatoriano.
-
-El trabajo sobre gestión del talento humano para mejorar los servicios turísticos en Tena, Napo, trata las prácticas de gestión de personal en el sector. Complementa la visión de la calidad del empleo desde las empresas.
-
-El modelo de gestión de talento humano para el sector turístico (*Revista Ecociencia*) propone un esquema de administración del personal. Aporta una visión organizacional del trabajo turístico.
-
-Carrera Burneo analiza la oferta y la demanda de carreras de turismo y hotelería en Ecuador. Aporta la relación entre formación universitaria y mercado laboral turístico.
-
-El trabajo sobre la calidad de la enseñanza y su vínculo con el turismo comunitario en Ecuador (*Polo del Conocimiento*) relaciona la formación con esta modalidad turística. Aporta la dimensión educativa.
-
-El estudio sobre las destrezas de inglés que requiere el sector de hotelería y turismo en El Oro identifica una competencia demandada por los empleadores. Aporta un ejemplo de brechas de habilidades.
-
-El estudio sobre el rol del turismo en la generación de empleo, con graduados de turismo de la Universidad de Cuenca, trata la inserción laboral de los egresados. Aporta la relación entre formación y empleo.
-
-#### Satisfacción, clima laboral y condiciones de trabajo
-
-El estudio sobre satisfacción laboral en el sector gastronómico de destinos turísticos de Manabí aborda la situación de los trabajadores en una provincia con amplia oferta turística. Es útil para interpretar el caso de Manabí en esta investigación.
-
-El estudio sobre la percepción de la seguridad y la salud en la ENEMDU Ecuador 2018 trata las condiciones de trabajo desde la encuesta oficial del mercado laboral. Aporta la dimensión de seguridad laboral de la calidad del empleo.
-
-Gómez-García et al. (2024) presentan el perfil de la seguridad y la salud en el trabajo en Ecuador. Aporta contexto de las condiciones laborales del país.
-
-El artículo sobre la satisfacción laboral en el sector hotelero de Cuenca (*ESPACIOS*) analiza la percepción de los trabajadores sobre su empleo. Aporta la dimensión subjetiva de la calidad del empleo.
-
-El análisis del clima organizacional y la satisfacción laboral en el sector de alojamiento de Quito y Cuenca estudia el ambiente de trabajo en los hoteles. Aporta la dimensión organizacional de la calidad del empleo.
-
-#### Género y empleo juvenil
-
-El análisis de la participación de la mujer en el mercado laboral de la industria turística de Ecuador aborda la dimensión de género. Es pertinente porque la brecha de género es uno de los resultados que esta investigación también examina.
-
-El trabajo del CEDLAS sobre empleo juvenil en turismo adopta un enfoque multidimensional en América Latina. Aporta una mirada regional y la dimensión de edad.
-
-El análisis del impacto de las medidas de política económica sobre el empleo juvenil en Quito usa modelos Logit y Probit. Aporta la dimensión juvenil y la metodología de elección binaria.

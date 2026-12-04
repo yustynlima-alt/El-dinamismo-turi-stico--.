@@ -1,0 +1,10 @@
+# Conclusiones y recomendaciones
+
+La intensidad de oferta turística registrada presenta una asociación positiva con el empleo adecuado en el Logit ajustado (AME: 5,31 pp). No obstante, la significancia no se mantiene con el jackknife provincial, al excluir Pichincha ni al utilizar exclusivamente el alojamiento como medida alternativa. La evidencia no permite establecer una relación causal.
+
+La oferta turística es territorial y sectorialmente heterogénea. La comparación de resultados requiere reconocer que el empleo adecuado es una aproximación parcial a la calidad laboral y que la muestra se refiere a los ocupados de todas las actividades económicas.
+
+Se recomienda complementar la promoción turística con políticas de calidad laboral y evaluación diferenciada por territorio. Futuras investigaciones podrían incorporar indicadores de demanda por destino, información longitudinal, estructura productiva provincial y medidas más amplias de condiciones de trabajo.
+
+Persisten tareas de verificación: fecha de corte del catastro, concordancia documental de las proyecciones, lectura integral de los artículos y revisión de sus afirmaciones. CR2 no fue calculado; esta limitación se reporta sin imputar resultados.
+

@@ -5,3 +5,6 @@
 
 /.quarto/
 **/*.quarto_ipynb
+/respaldo/
+/resultados/auditoria/archivos_encontrados.csv
+/resultados/auditoria/posibles_fuentes.txt

@@ -1,0 +1,46 @@
+---
+title: "Discusión de resultados — borrador ampliado"
+lang: es
+bibliography: referencias_13e.bib
+---
+
+# Asociación entre oferta turística y empleo adecuado
+
+La muestra comprende 161.906 registros de personas ocupadas en 24 provincias. El porcentaje ponderado de empleo adecuado es 38,50 %. En el Logit ajustado, una unidad adicional del índice turístico se asocia con una derivada promedio de 5,31 puntos porcentuales en la probabilidad de empleo adecuado. El coeficiente es 0,2850 y su valor p HC1 provincial es 0,001886.
+
+La dirección positiva es compatible con el papel del turismo en la generación de empleo descrito por @nguyen2025. No obstante, esa comparación es conceptual: el empleo agregado internacional y el empleo adecuado individual son resultados distintos. El antecedente ecuatoriano de @quintana2024 aporta contexto sectorial, pero no valida la magnitud de nuestro coeficiente.
+
+La evidencia de @meta_turismo2026 refuerza la necesidad de reportar mediciones alternativas y no solamente las especificaciones favorables. Su resultado sobre cantidad de empleo no es una estimación comparable con nuestra derivada de probabilidad de empleo adecuado.
+
+Los análisis de @faber2019 y @ribeiro2024 muestran que las relaciones económicas del turismo dependen del territorio y de su estructura productiva. Esto motiva investigar la influencia provincial, sin identificar por sí solo la razón de la elevada influencia de Pichincha.
+
+# Heterogeneidad de la oferta turística
+
+Al utilizar alojamiento ratificado, la estimación marginal disminuye a 0,97 puntos porcentuales y el valor p del coeficiente es 0,545302. Por tanto, la asociación no se mantiene con la misma fuerza bajo todas las mediciones.
+
+La heterogeneidad entre actividades documentada por @melian2025 permite plantear una explicación posible. La composición de la oferta turística puede importar tanto como su volumen; sin embargo, nuestro diseño no identifica ese mecanismo ni mide directamente la calidad del empleo de los trabajadores del alojamiento.
+
+# Sensibilidad territorial e incertidumbre estadística
+
+Al excluir Galápagos, la derivada promedio es 5,34 puntos porcentuales. Al excluir Pichincha, disminuye a 1,55 puntos porcentuales (p del coeficiente = 0,539710). Las 24 exclusiones individuales conservan el signo positivo, pero la inferencia HC1 es significativa en 23 de ellas.
+
+La inferencia jackknife provincial arroja un valor p de 0,169834 para el coeficiente del modelo principal. No se rechaza la hipótesis nula al 5 % con este método. La incertidumbre debe interpretarse considerando que el indicador turístico solo varía entre 24 provincias y que Pichincha tiene influencia elevada.
+
+Este resultado es compatible con la necesidad de cautela planteada por @bulchand_calidad, quienes no encuentran una relación entre desarrollo turístico y calidad laboral regional en Europa. Las diferencias de contexto, indicadores e instituciones impiden comparar directamente las magnitudes. En Ecuador, @carriel_informalidad y @pozo2026 aportan razones para considerar factores estructurales que pueden coexistir con la oferta turística.
+
+Las brechas descriptivas por sexo y educación deben interpretarse como diferencias observadas entre ocupados. @linthon2024 y @casado2016 aportan antecedentes sobre composición individual y ocupacional, mientras @genero_indice y @sudamerica_mujeres distinguen calidad del trabajo y participación femenina.
+
+La heterogeneidad sectorial es consistente con la necesidad de distinguir actividades turísticas (@subsectores_ingresos). La estacionalidad y las condiciones de contratación discutidas por @rimini_temporales y @trabajo_decente_hotel constituyen posibles dimensiones de análisis futuro que nuestro indicador transversal no mide directamente.
+
+# Alcance de los hallazgos e implicaciones
+
+Los resultados sugieren una asociación positiva, pero su significancia es sensible a la medición, la composición territorial y el método de inferencia. La recomendación de política no debe consistir simplemente en aumentar registros turísticos: la generación de empleo debe complementarse con condiciones laborales adecuadas y evaluación territorial, en línea con el enfoque de trabajo decente discutido por @gordillo2023 y las dimensiones laborales propuestas por @marquez2024.
+
+La prueba CR2 permanece registrada como Pendiente. No se dispone de un resultado CR2 que permita sustentar inferencias adicionales.
+
+Los intervalos Taylor, HC1 provincial y jackknife se reportan por separado. El estudio no identifica causalidad, no mide el crecimiento temporal del turismo y no controla todas las características provinciales. Las conclusiones deben mantener estas limitaciones.
+
+
+::: {.callout-note}
+Borrador provisional: 19 antecedentes con contraste parcial de contenido. Quedan 31 artículos temáticos pendientes de contraste y no se acredita lectura integral de los 50.
+:::
